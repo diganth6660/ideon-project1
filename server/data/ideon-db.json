@@ -1,0 +1,1155 @@
+{
+  "users": [
+    {
+      "id": "user-516fd2e2",
+      "name": "Prajwal Shetty",
+      "username": "student_949215",
+      "email": "student_949215@gmail.com",
+      "phone": "98450949215",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$ZMXfmTajp3V7yeA8jrqZeOOXqMlx1fdy42QkXVQVpfkRtb1oMd6fW",
+      "role": "student",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "year": "3rd Year",
+      "avatar": "PR",
+      "avatarUrl": null,
+      "bio": "Student at Alva's Institute of Engineering & Technology (AIET), Mijar. Excited to innovate on IDEON.",
+      "skills": [],
+      "interests": [],
+      "stats": {
+        "ideasPosted": 1,
+        "projectsJoined": 0,
+        "karma": 50
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-23T15:32:29.384Z"
+    },
+    {
+      "id": "user-82a76e35",
+      "name": "Prajwal Shetty",
+      "username": "prajwal_iot",
+      "email": "prajwal.shetty@gmail.com",
+      "phone": "9845088888",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$9oLDicvHMxU1QVhYn.Dkn.YwmT9vYKGNtzjZU44ThcwsCAon5nw1K",
+      "role": "student",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "year": "3rd Year",
+      "avatar": "PR",
+      "avatarUrl": null,
+      "bio": "Student at Alva's Institute of Engineering & Technology (AIET), Mijar. Excited to innovate on IDEON.",
+      "skills": [],
+      "interests": [],
+      "stats": {
+        "ideasPosted": 1,
+        "projectsJoined": 0,
+        "karma": 50
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-21T18:32:52.640Z"
+    },
+    {
+      "id": "user-1",
+      "name": "Rohan Shenoy",
+      "username": "rohan_aiml",
+      "email": "rohan.shenoy@aiet.org.in",
+      "phone": "+919845012345",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$QPsX6VVgratntt9i3twjlOqjcJoTQ4XuWnlKd4nKECxQc26RLRH6.",
+      "role": "student",
+      "course": "Artificial Intelligence & Machine Learning Engineering",
+      "year": "4th Year",
+      "avatar": "RS",
+      "avatarUrl": null,
+      "bio": "Lead Developer @ AIET Robotics & Vision Lab. Working on Edge AI and computer vision models for Western Ghats agriculture.",
+      "skills": [
+        "PyTorch",
+        "TensorFlow Lite",
+        "YOLOv8",
+        "Embedded C++",
+        "ROS2"
+      ],
+      "interests": [
+        "AgriTech",
+        "Autonomous Drones",
+        "Edge Intelligence"
+      ],
+      "stats": {
+        "ideasPosted": 3,
+        "projectsJoined": 2,
+        "karma": 184
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-21T18:23:14.118Z"
+    },
+    {
+      "id": "user-2",
+      "name": "Ananya Hegde",
+      "username": "ananya_agri",
+      "email": "ananya.hegde@aiet.org.in",
+      "phone": "+919845023456",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$QPsX6VVgratntt9i3twjlOqjcJoTQ4XuWnlKd4nKECxQc26RLRH6.",
+      "role": "student",
+      "course": "Agricultural Engineering",
+      "year": "3rd Year",
+      "avatar": "AH",
+      "avatarUrl": null,
+      "bio": "AgriTech enthusiast from Moodbidri. Researching plant pathology, precision drip fertigation, and localized drone spraying.",
+      "skills": [
+        "Drone Pilot (DGCA)",
+        "GIS Mapping",
+        "Soil Chemistry",
+        "IoT Sensors"
+      ],
+      "interests": [
+        "Arecanut Disease Control",
+        "Sustainable Farming",
+        "Robotics"
+      ],
+      "stats": {
+        "ideasPosted": 2,
+        "projectsJoined": 6,
+        "karma": 230
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-21T18:23:14.118Z"
+    },
+    {
+      "id": "user-3",
+      "name": "Karthik Bhat",
+      "username": "karthik_iot",
+      "email": "karthik.bhat@aiet.org.in",
+      "phone": "+919845034567",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$QPsX6VVgratntt9i3twjlOqjcJoTQ4XuWnlKd4nKECxQc26RLRH6.",
+      "role": "student",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "year": "3rd Year",
+      "avatar": "KB",
+      "avatarUrl": null,
+      "bio": "Smart contract developer and hardware hacker. Building zero-knowledge verification systems and secure IoT firmware.",
+      "skills": [
+        "Solidity",
+        "Rust",
+        "ESP32 / LoRaWAN",
+        "Zero-Knowledge Proofs",
+        "Cryptography"
+      ],
+      "interests": [
+        "Decentralized Identity",
+        "Hardware Security",
+        "Smart Grid"
+      ],
+      "stats": {
+        "ideasPosted": 1,
+        "projectsJoined": 2,
+        "karma": 145
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-21T18:23:14.118Z"
+    },
+    {
+      "id": "user-4",
+      "name": "Vikram Poojary",
+      "username": "vikram_mech",
+      "email": "vikram.p@aiet.org.in",
+      "phone": "+919845045678",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$QPsX6VVgratntt9i3twjlOqjcJoTQ4XuWnlKd4nKECxQc26RLRH6.",
+      "role": "student",
+      "course": "Mechanical Engineering",
+      "year": "4th Year",
+      "avatar": "VP",
+      "avatarUrl": null,
+      "bio": "CAD designer and rapid prototyping specialist. Lead Chassis Designer for AIET Baja racing team.",
+      "skills": [
+        "SolidWorks",
+        "ANSYS FEA",
+        "3D Printing (SLA/FDM)",
+        "Thermal Simulation"
+      ],
+      "interests": [
+        "Electric Mobility",
+        "Lightweight Composites",
+        "Battery Packaging"
+      ],
+      "stats": {
+        "ideasPosted": 2,
+        "projectsJoined": 1,
+        "karma": 98
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-21T18:23:14.118Z"
+    },
+    {
+      "id": "user-admin",
+      "name": "Prof. AIET Coordinator",
+      "username": "aiet_admin",
+      "email": "admin.innovation@aiet.org.in",
+      "phone": "+919845099999",
+      "phoneCountryCode": "+91",
+      "passwordHash": "$2b$10$wF//868XGb1m9gLH.T1okOCLwOq6/6cFwHRgtif5cH8pJebH7Tonq",
+      "role": "admin",
+      "course": "Artificial Intelligence & Machine Learning Engineering",
+      "year": "Faculty Lead",
+      "avatar": "AD",
+      "avatarUrl": null,
+      "bio": "Chief Coordinator, AIET Mijar Innovation and Incubation Cell.",
+      "skills": [
+        "Innovation Management",
+        "IPR",
+        "Incubation Support"
+      ],
+      "interests": [
+        "Student Entrepreneurship",
+        "Campus Patents",
+        "Cross-Branch Research"
+      ],
+      "stats": {
+        "ideasPosted": 1,
+        "projectsJoined": 5,
+        "karma": 500
+      },
+      "isEmailVerified": true,
+      "isPhoneVerified": true,
+      "isActive": true,
+      "isSuspended": false,
+      "createdAt": "2026-11-21T18:23:14.118Z"
+    }
+  ],
+  "courses": [
+    {
+      "id": "c-1",
+      "name": "Agricultural Engineering",
+      "code": "AG",
+      "department": "Engineering"
+    },
+    {
+      "id": "c-2",
+      "name": "Artificial Intelligence & Machine Learning Engineering",
+      "code": "AIML",
+      "department": "Computer Science"
+    },
+    {
+      "id": "c-3",
+      "name": "Civil Engineering",
+      "code": "CV",
+      "department": "Engineering"
+    },
+    {
+      "id": "c-4",
+      "name": "Computer Science & Engineering",
+      "code": "CSE",
+      "department": "Computer Science"
+    },
+    {
+      "id": "c-5",
+      "name": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "code": "CSE-IOT",
+      "department": "Computer Science"
+    },
+    {
+      "id": "c-6",
+      "name": "Computer Science & Engineering (Data Science)",
+      "code": "CSE-DS",
+      "department": "Computer Science"
+    },
+    {
+      "id": "c-7",
+      "name": "Computer Science & Engineering (Design)",
+      "code": "CSE-DES",
+      "department": "Computer Science"
+    },
+    {
+      "id": "c-8",
+      "name": "Electronics & Communication Engineering",
+      "code": "ECE",
+      "department": "Electronics"
+    },
+    {
+      "id": "c-9",
+      "name": "Information Science & Engineering",
+      "code": "ISE",
+      "department": "Computer Science"
+    },
+    {
+      "id": "c-10",
+      "name": "Mechanical Engineering",
+      "code": "ME",
+      "department": "Engineering"
+    },
+    {
+      "id": "c-11",
+      "name": "MBA",
+      "code": "MBA",
+      "department": "Management"
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-f7c9bb72",
+      "authorId": "user-516fd2e2",
+      "title": "Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "stage": "Prototype Built",
+      "problem": "Wild boars and elephants breach fence lines around Mijar, destroying crops worth lakhs annually.",
+      "solution": "Thermal sensors paired with solar-powered ESP32 cameras sending audio strobe deterrents.",
+      "description": "",
+      "category": "AgriTech",
+      "tags": [
+        "WildlifeDeterrent",
+        "MijarSecurity",
+        "IoT"
+      ],
+      "skillsNeeded": [
+        "Embedded C",
+        "LoRaWAN",
+        "Solar Power Circuits"
+      ],
+      "lookingForCollaborators": true,
+      "collaboratorsNeededDesc": "",
+      "likesCount": 1,
+      "likedBy": [
+        "user-2"
+      ],
+      "bookmarksCount": 1,
+      "bookmarkedBy": [
+        "user-2"
+      ],
+      "viewsCount": 1,
+      "createdAt": "2026-11-23T15:32:29.390Z",
+      "hasWorkspace": true,
+      "workspaceId": "ws-30f0e418",
+      "comments": [
+        {
+          "id": "c-31b41bde",
+          "authorId": "user-2",
+          "authorName": "Ananya Hegde",
+          "authorUsername": "ananya_agri",
+          "authorAvatar": "AH",
+          "authorAvatarUrl": null,
+          "text": "Prajwal, our agri team tested a passive infrared fence in Mijar. We should integrate with your system!",
+          "createdAt": "2026-11-23T15:32:29.447Z"
+        }
+      ],
+      "joinRequests": [
+        {
+          "id": "req-d694435a",
+          "applicantId": "user-2",
+          "applicantName": "Ananya Hegde",
+          "applicantUsername": "ananya_agri",
+          "applicantCourse": "Agricultural Engineering",
+          "applicantYear": "3rd Year",
+          "applicantAvatar": "AH",
+          "applicantAvatarUrl": null,
+          "role": "Agricultural Field Deployment Lead",
+          "message": "I can test the thermal sensors on our experimental farm.",
+          "status": "accepted",
+          "requestedAt": "2026-11-23T15:32:29.449Z",
+          "decidedAt": "2026-11-23T15:32:29.452Z"
+        }
+      ]
+    },
+    {
+      "id": "idea-169a8a5a",
+      "authorId": "user-82a76e35",
+      "title": "Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "stage": "Prototype Built",
+      "problem": "Wild boars and elephants breach fence lines around Mijar, destroying crops worth lakhs annually.",
+      "solution": "Thermal sensors paired with solar-powered ESP32 cameras sending audio strobe deterrents.",
+      "description": "",
+      "category": "AgriTech",
+      "tags": [
+        "WildlifeDeterrent",
+        "MijarSecurity",
+        "IoT"
+      ],
+      "skillsNeeded": [
+        "Embedded C",
+        "LoRaWAN",
+        "Solar Power Circuits"
+      ],
+      "lookingForCollaborators": true,
+      "collaboratorsNeededDesc": "",
+      "likesCount": 1,
+      "likedBy": [
+        "user-2"
+      ],
+      "bookmarksCount": 1,
+      "bookmarkedBy": [
+        "user-2"
+      ],
+      "viewsCount": 1,
+      "createdAt": "2026-11-21T18:32:52.650Z",
+      "hasWorkspace": true,
+      "workspaceId": "ws-5e9c79c7",
+      "comments": [
+        {
+          "id": "c-9754f831",
+          "authorId": "user-2",
+          "authorName": "Ananya Hegde",
+          "authorUsername": "ananya_agri",
+          "authorAvatar": "AH",
+          "authorAvatarUrl": null,
+          "text": "Prajwal, our agri team tested a passive infrared fence in Mijar. We should integrate with your system!",
+          "createdAt": "2026-11-21T18:32:52.720Z"
+        }
+      ],
+      "joinRequests": [
+        {
+          "id": "req-d1e275c4",
+          "applicantId": "user-2",
+          "applicantName": "Ananya Hegde",
+          "applicantUsername": "ananya_agri",
+          "applicantCourse": "Agricultural Engineering",
+          "applicantYear": "3rd Year",
+          "applicantAvatar": "AH",
+          "applicantAvatarUrl": null,
+          "role": "Agricultural Field Deployment Lead",
+          "message": "I can test the thermal sensors on our experimental farm.",
+          "status": "accepted",
+          "requestedAt": "2026-11-21T18:32:52.725Z",
+          "decidedAt": "2026-11-21T18:32:52.728Z"
+        }
+      ]
+    },
+    {
+      "id": "idea-1",
+      "authorId": "user-2",
+      "title": "Autonomous Drone Detection & Localized Spraying for Arecanut Kole Roga",
+      "course": "Agricultural Engineering",
+      "stage": "Prototype Built",
+      "problem": "Kole Roga (Fruit Rot disease) devastates up to 40% of arecanut plantations across coastal Karnataka every monsoon. Manual copper sulphate spraying requires climbing 60-foot slippery trees with high risk of severe injury and high labor shortage.",
+      "solution": "A custom hexacopter drone equipped with a multispectral camera and YOLOv8 edge inference to detect early rot spots on arecanut bunches, automatically firing targeted micro-sprays of fungicide only onto affected clusters.",
+      "tags": [
+        "AgriTechMijar",
+        "ArecaGuard",
+        "DroneTech",
+        "ComputerVision"
+      ],
+      "skillsNeeded": [
+        "YOLOv8 Training",
+        "PX4 Autopilot",
+        "Hexacopter Aerodynamics",
+        "Embedded Jetson Nano"
+      ],
+      "lookingForCollaborators": true,
+      "collaboratorsNeededDesc": "Need an AIML student to optimize our custom model for Jetson Nano, and an ECE student for long-range LoRa telemetry.",
+      "likesCount": 38,
+      "likedByMe": true,
+      "bookmarksCount": 14,
+      "bookmarkedByMe": true,
+      "viewsCount": 194,
+      "createdAt": "2026-11-21T14:23:14.003Z",
+      "hasWorkspace": true,
+      "workspaceId": "ws-1",
+      "comments": [
+        {
+          "id": "c-101",
+          "authorId": "user-1",
+          "authorName": "Rohan Shenoy",
+          "authorUsername": "rohan_aiml",
+          "authorAvatar": "RS",
+          "text": "Ananya, our lab at AIET has already benchmarked YOLOv8-nano on Jetson Orin Nano with 42 FPS. Happy to share our quantized model weights!",
+          "createdAt": "2026-11-21T16:23:14.004Z"
+        }
+      ],
+      "joinRequests": [
+        {
+          "id": "req-1",
+          "applicantId": "user-1",
+          "applicantName": "Rohan Shenoy",
+          "applicantCourse": "Artificial Intelligence & Machine Learning Engineering",
+          "applicantYear": "4th Year",
+          "role": "Edge AI & Inference Specialist",
+          "message": "I can integrate our lab Jetson Orin Nano onto the drone payload with real-time bunch segmentation.",
+          "status": "accepted",
+          "requestedAt": "2026-11-21T15:23:14.004Z"
+        }
+      ]
+    },
+    {
+      "id": "idea-2",
+      "authorId": "user-3",
+      "title": "Zero-Knowledge Decentralized Student Credential & Hackathon Verifier",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "stage": "In progress",
+      "problem": "AIET students winning hackathons and technical certifications must repeatedly submit unverified paper certificates or PDF links that can be easily fabricated during internship placements.",
+      "solution": "A tamper-proof identity credential standard using Polygon ID and Circom Zero-Knowledge Proofs. Students can mathematically prove they won 1st place in a hackathon or scored >9.0 CGPA without revealing private institutional marks.",
+      "tags": [
+        "ZeroKnowledge",
+        "Polygon",
+        "CyberSecurity",
+        "EdTech"
+      ],
+      "skillsNeeded": [
+        "Circom / ZK-SNARKs",
+        "Next.js Frontend",
+        "Smart Contracts (Solidity)",
+        "Node.js Backend"
+      ],
+      "lookingForCollaborators": true,
+      "collaboratorsNeededDesc": "Seeking a full-stack developer to build the mobile wallet UI and faculty verifier portal.",
+      "likesCount": 29,
+      "likedByMe": false,
+      "bookmarksCount": 9,
+      "bookmarkedByMe": false,
+      "viewsCount": 142,
+      "createdAt": "2026-11-21T06:23:14.004Z",
+      "hasWorkspace": true,
+      "workspaceId": "ws-2",
+      "comments": [],
+      "joinRequests": []
+    },
+    {
+      "id": "idea-3",
+      "authorId": "user-4",
+      "title": "Quick-Swap Modular Battery Architecture for Electric Delivery Two-Wheelers in Mangalore Hills",
+      "course": "Mechanical Engineering",
+      "stage": "Research",
+      "problem": "Electric two-wheelers struggle with battery overheating and severe range drops on steep coastal ghats between Moodbidri, Mangalore, and Karkala, with battery charging causing 3-4 hours of commercial downtime.",
+      "solution": "A standardized 48V LFP modular battery enclosure with quick-locking cam-locks, phase-change thermal cooling jackets, and an automated swap rack designed for campus and local petrol stations.",
+      "tags": [
+        "CleanMobility",
+        "BatteryTech",
+        "SolidWorks",
+        "EVDesign"
+      ],
+      "skillsNeeded": [
+        "CFD Heat Transfer",
+        "Battery Management System (BMS)",
+        "CAN Bus",
+        "CNC Machining"
+      ],
+      "lookingForCollaborators": true,
+      "collaboratorsNeededDesc": "Need ECE student for CAN-bus communication with BMS, and MBA student for economic unit cost analysis.",
+      "likesCount": 45,
+      "likedByMe": true,
+      "bookmarksCount": 19,
+      "bookmarkedByMe": true,
+      "viewsCount": 220,
+      "createdAt": "2026-11-20T18:23:14.004Z",
+      "hasWorkspace": true,
+      "workspaceId": "ws-3",
+      "comments": [],
+      "joinRequests": []
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "ws-30f0e418",
+      "ideaId": "idea-f7c9bb72",
+      "title": "Edge AI Wildlife Intrusion Alarm for W...",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "leadStudentId": "user-516fd2e2",
+      "description": "Wild boars and elephants breach fence lines around Mijar, destroying crops worth lakhs annually.",
+      "stage": "Prototype Built",
+      "repoUrl": "",
+      "members": [
+        {
+          "studentId": "user-516fd2e2",
+          "role": "Project Creator & Lead",
+          "joinedAt": "2026-11-23"
+        },
+        {
+          "studentId": "user-2",
+          "role": "Agricultural Field Deployment Lead",
+          "joinedAt": "2026-11-23"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t-6229d8",
+          "title": "Define project scope & tech architecture",
+          "status": "done",
+          "assigneeId": "user-516fd2e2",
+          "priority": "high"
+        },
+        {
+          "id": "t-b208e7",
+          "title": "Recruit branch co-founders on IDEON",
+          "status": "in-progress",
+          "assigneeId": "user-516fd2e2",
+          "priority": "high"
+        },
+        {
+          "id": "t-fd6709",
+          "title": "Build minimum viable demo for AIET faculty review",
+          "status": "todo",
+          "assigneeId": "user-516fd2e2",
+          "priority": "medium"
+        },
+        {
+          "id": "t-00909e",
+          "title": "Deploy sensor nodes along North Mijar border",
+          "status": "todo",
+          "assigneeId": "user-516fd2e2",
+          "priority": "high",
+          "createdAt": "2026-11-23T15:32:29.455Z"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u-0cdbbe",
+          "authorId": "user-516fd2e2",
+          "authorName": "Prajwal Shetty",
+          "date": "2026-11-23",
+          "title": "Project Initialized on IDEON",
+          "content": "Initialized Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves. Looking for interdisciplinary collaboration across AIET Mijar."
+        },
+        {
+          "id": "u-9b9ae5",
+          "authorId": "user-516fd2e2",
+          "authorName": "Prajwal Shetty",
+          "date": "2026-11-23",
+          "title": "New Collaborator Joined!",
+          "content": "Ananya Hegde (Agricultural Engineering) joined the project as Agricultural Field Deployment Lead."
+        }
+      ],
+      "discussions": [
+        {
+          "id": "d-9f4b1d",
+          "authorId": "user-516fd2e2",
+          "authorName": "Prajwal Shetty",
+          "authorAvatar": "PR",
+          "text": "Welcome to the workspace for \"Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves\". Team members can collaborate and post progress updates here.",
+          "createdAt": "2026-11-23T15:32:29.390Z"
+        }
+      ]
+    },
+    {
+      "id": "ws-5e9c79c7",
+      "ideaId": "idea-169a8a5a",
+      "title": "Edge AI Wildlife Intrusion Alarm for W...",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "leadStudentId": "user-82a76e35",
+      "description": "Wild boars and elephants breach fence lines around Mijar, destroying crops worth lakhs annually.",
+      "stage": "Prototype Built",
+      "repoUrl": "",
+      "members": [
+        {
+          "studentId": "user-82a76e35",
+          "role": "Project Creator & Lead",
+          "joinedAt": "2026-11-21"
+        },
+        {
+          "studentId": "user-2",
+          "role": "Agricultural Field Deployment Lead",
+          "joinedAt": "2026-11-21"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t-3bb751",
+          "title": "Define project scope & tech architecture",
+          "status": "done",
+          "assigneeId": "user-82a76e35",
+          "priority": "high"
+        },
+        {
+          "id": "t-0e19f9",
+          "title": "Recruit branch co-founders on IDEON",
+          "status": "in-progress",
+          "assigneeId": "user-82a76e35",
+          "priority": "high"
+        },
+        {
+          "id": "t-727971",
+          "title": "Build minimum viable demo for AIET faculty review",
+          "status": "todo",
+          "assigneeId": "user-82a76e35",
+          "priority": "medium"
+        },
+        {
+          "id": "t-47cd74",
+          "title": "Deploy sensor nodes along North Mijar border",
+          "status": "todo",
+          "assigneeId": "user-82a76e35",
+          "priority": "high",
+          "createdAt": "2026-11-21T18:32:52.734Z"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u-6e1bf3",
+          "authorId": "user-82a76e35",
+          "authorName": "Prajwal Shetty",
+          "date": "2026-11-21",
+          "title": "Project Initialized on IDEON",
+          "content": "Initialized Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves. Looking for interdisciplinary collaboration across AIET Mijar."
+        },
+        {
+          "id": "u-703528",
+          "authorId": "user-82a76e35",
+          "authorName": "Prajwal Shetty",
+          "date": "2026-11-21",
+          "title": "New Collaborator Joined!",
+          "content": "Ananya Hegde (Agricultural Engineering) joined the project as Agricultural Field Deployment Lead."
+        }
+      ],
+      "discussions": [
+        {
+          "id": "d-e1c58d",
+          "authorId": "user-82a76e35",
+          "authorName": "Prajwal Shetty",
+          "authorAvatar": "PR",
+          "text": "Welcome to the workspace for \"Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves\". Team members can collaborate and post progress updates here.",
+          "createdAt": "2026-11-21T18:32:52.650Z"
+        }
+      ]
+    },
+    {
+      "id": "ws-1",
+      "ideaId": "idea-1",
+      "title": "ArecaGuard Drone Spraying System",
+      "course": "Agricultural Engineering",
+      "leadStudentId": "user-2",
+      "description": "Autonomous drone with multispectral vision and targeted micro-spraying for fruit rot disease prevention across arecanut groves in Mijar.",
+      "stage": "Prototype Built",
+      "repoUrl": "https://github.com/aiet-innovation/arecaguard-core",
+      "members": [
+        {
+          "studentId": "user-2",
+          "role": "Project Creator & Lead Pilot",
+          "joinedAt": "2026-10-12"
+        },
+        {
+          "studentId": "user-1",
+          "role": "Edge AI & Inference Specialist",
+          "joinedAt": "2026-10-15"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t-1",
+          "title": "Collect 1,200 labeled drone photos of infected arecanut crowns",
+          "status": "done",
+          "assigneeId": "user-2",
+          "priority": "high"
+        },
+        {
+          "id": "t-2",
+          "title": "Export INT8 quantized YOLOv8 model for Jetson Orin Nano",
+          "status": "in-progress",
+          "assigneeId": "user-1",
+          "priority": "high"
+        },
+        {
+          "id": "t-3",
+          "title": "Calibrate peristaltic micro-nozzle pressure & flow rate",
+          "status": "todo",
+          "assigneeId": "user-2",
+          "priority": "medium"
+        },
+        {
+          "id": "t-4",
+          "title": "Conduct live test flight in Mijar campus agricultural plot",
+          "status": "todo",
+          "assigneeId": "user-1",
+          "priority": "high"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u-1",
+          "authorId": "user-2",
+          "authorName": "Ananya Hegde",
+          "date": "2026-10-20",
+          "title": "Completed Mijar Arecanut Farm Survey",
+          "content": "Mapped 14 acres of arecanut plantation using GPS telemetry. Identified 4 high-risk canopy clusters for our first localized trial."
+        },
+        {
+          "id": "u-2",
+          "authorId": "user-1",
+          "authorName": "Rohan Shenoy",
+          "date": "2026-10-25",
+          "title": "YOLOv8 Edge Model 92.4% mAP Achieved",
+          "content": "Quantized the fruit-rot detection weights. Inference time per frame is down to 24ms with minimal battery drain on the Jetson Nano."
+        }
+      ],
+      "discussions": [
+        {
+          "id": "d-1",
+          "authorId": "user-2",
+          "authorName": "Ananya Hegde",
+          "authorAvatar": "AH",
+          "text": "Hey Rohan! I received the high-pressure micro-nozzles today from Bangalore. Can we test the relay trigger with Jetson GPIO tomorrow after 4 PM in the CAD lab?",
+          "createdAt": "2026-11-21T13:23:14.004Z"
+        },
+        {
+          "id": "d-2",
+          "authorId": "user-1",
+          "authorName": "Rohan Shenoy",
+          "authorAvatar": "RS",
+          "text": "Sounds great Ananya. I have written the Python script to trigger the 5V relay whenever confidence > 0.85. See you in the lab!",
+          "createdAt": "2026-11-21T14:23:14.004Z"
+        }
+      ]
+    },
+    {
+      "id": "ws-2",
+      "ideaId": "idea-2",
+      "title": "ZK-Cred AIET Credential Verifier",
+      "course": "Computer Science & Engineering (IoT & Cyber Security including Blockchain Technology)",
+      "leadStudentId": "user-3",
+      "description": "Decentralized verifiable credentials using Zero-Knowledge proofs for AIET engineering students.",
+      "stage": "In progress",
+      "repoUrl": "https://github.com/aiet-innovation/zk-cred-verifier",
+      "members": [
+        {
+          "studentId": "user-3",
+          "role": "Smart Contract & ZK Lead",
+          "joinedAt": "2026-10-18"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t-201",
+          "title": "Write Circom circuits for GPA range proof",
+          "status": "done",
+          "assigneeId": "user-3",
+          "priority": "high"
+        },
+        {
+          "id": "t-202",
+          "title": "Deploy verification verifier contract to Polygon Amoy Testnet",
+          "status": "in-progress",
+          "assigneeId": "user-3",
+          "priority": "high"
+        }
+      ],
+      "updates": [
+        {
+          "id": "u-201",
+          "authorId": "user-3",
+          "authorName": "Karthik Bhat",
+          "date": "2026-10-22",
+          "title": "Circom Circuits Compiled Successfully",
+          "content": "Groth16 proving key generated. Verification takes under 1.8 seconds on consumer mobile browser."
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "ws-3",
+      "ideaId": "idea-3",
+      "title": "Ghats Quick-Swap EV Battery Pack",
+      "course": "Mechanical Engineering",
+      "leadStudentId": "user-4",
+      "description": "Modular high-torque battery system designed for steep gradients around Moodbidri and coastal Karnataka.",
+      "stage": "Research",
+      "repoUrl": "",
+      "members": [
+        {
+          "studentId": "user-4",
+          "role": "Mechanical & Thermal Lead",
+          "joinedAt": "2026-10-22"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "t-301",
+          "title": "Simulate thermal runaway dissipation with ANSYS Fluent",
+          "status": "in-progress",
+          "assigneeId": "user-4",
+          "priority": "high"
+        }
+      ],
+      "updates": [],
+      "discussions": []
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv-84bfcac3",
+      "participant1Id": "user-516fd2e2",
+      "participant2Id": "user-2",
+      "createdAt": "2026-11-23T15:32:29.456Z",
+      "messages": [
+        {
+          "id": "m-c427861f",
+          "senderId": "user-516fd2e2",
+          "receiverId": "user-2",
+          "text": "Hey Ananya! Welcome to the Wildlife Alarm team!",
+          "timestamp": "2026-11-23T15:32:29.456Z",
+          "isRead": false
+        }
+      ]
+    },
+    {
+      "id": "conv-5ca2dd32",
+      "participant1Id": "user-82a76e35",
+      "participant2Id": "user-2",
+      "createdAt": "2026-11-21T18:32:52.736Z",
+      "messages": [
+        {
+          "id": "m-181090e1",
+          "senderId": "user-82a76e35",
+          "receiverId": "user-2",
+          "text": "Hey Ananya! Welcome to the Wildlife Alarm team!",
+          "timestamp": "2026-11-21T18:32:52.736Z",
+          "isRead": false
+        }
+      ]
+    },
+    {
+      "id": "conv-1",
+      "participant1Id": "user-1",
+      "participant2Id": "user-2",
+      "messages": [
+        {
+          "id": "m-1",
+          "senderId": "user-2",
+          "receiverId": "user-1",
+          "text": "Hi Rohan! Saw your post on edge AI. Could your lab team help integrate real-time detection on our Arecanut hexacopter?",
+          "timestamp": "2026-11-20T18:23:14.004Z",
+          "isRead": true
+        },
+        {
+          "id": "m-2",
+          "senderId": "user-1",
+          "receiverId": "user-2",
+          "text": "Absolutely Ananya! That solves a huge problem for local farmers in Mijar. I have an Orin Nano ready to test.",
+          "timestamp": "2026-11-20T22:23:14.004Z",
+          "isRead": true
+        },
+        {
+          "id": "m-3",
+          "senderId": "user-2",
+          "receiverId": "user-1",
+          "text": "Awesome! I approved your collaboration request into the workspace.",
+          "timestamp": "2026-11-21T12:23:14.004Z",
+          "isRead": true
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-51370297",
+      "userId": "user-2",
+      "senderId": "user-516fd2e2",
+      "type": "new_message",
+      "title": "New Message",
+      "message": "Prajwal Shetty: \"Hey Ananya! Welcome to the Wildlife Alarm team!...\"",
+      "linkTab": "messages",
+      "linkId": "user-516fd2e2",
+      "read": false,
+      "createdAt": "2026-11-23T15:32:29.457Z"
+    },
+    {
+      "id": "notif-6ef85431",
+      "userId": "user-2",
+      "senderId": "user-516fd2e2",
+      "type": "collaboration_accepted",
+      "title": "Collaboration Accepted!",
+      "message": "You were welcomed into the \"Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves\" project workspace!",
+      "linkTab": "collaboration",
+      "linkId": "ws-30f0e418",
+      "read": false,
+      "createdAt": "2026-11-23T15:32:29.453Z"
+    },
+    {
+      "id": "notif-19281244",
+      "userId": "user-516fd2e2",
+      "senderId": "user-2",
+      "type": "collaboration_request",
+      "title": "New Collaboration Request",
+      "message": "Ananya Hegde (Agricultural Engineering) wants to join \"Edge AI Wildlife Intrusion Alarm for...\" as Agricultural Field Deployment Lead.",
+      "linkTab": "collaboration",
+      "linkId": "ws-30f0e418",
+      "read": false,
+      "createdAt": "2026-11-23T15:32:29.450Z"
+    },
+    {
+      "id": "notif-dc7edcd6",
+      "userId": "user-516fd2e2",
+      "senderId": "user-2",
+      "type": "comment",
+      "title": "New Comment on your Idea",
+      "message": "Ananya Hegde commented: \"Prajwal, our agri team tested a passive infrared fence in Mi...\"",
+      "linkTab": "home",
+      "linkId": "idea-f7c9bb72",
+      "read": false,
+      "createdAt": "2026-11-23T15:32:29.448Z"
+    },
+    {
+      "id": "notif-386ccd9d",
+      "userId": "user-516fd2e2",
+      "senderId": "user-2",
+      "type": "like",
+      "title": "New Like on your Idea",
+      "message": "Ananya Hegde liked your idea \"Edge AI Wildlife Intrusion Alarm for Wes...\"",
+      "linkTab": "home",
+      "linkId": "idea-f7c9bb72",
+      "read": false,
+      "createdAt": "2026-11-23T15:32:29.443Z"
+    },
+    {
+      "id": "notif-e9244ae4",
+      "userId": "user-2",
+      "senderId": "user-82a76e35",
+      "type": "new_message",
+      "title": "New Message",
+      "message": "Prajwal Shetty: \"Hey Ananya! Welcome to the Wildlife Alarm team!...\"",
+      "linkTab": "messages",
+      "linkId": "user-82a76e35",
+      "read": false,
+      "createdAt": "2026-11-21T18:32:52.737Z"
+    },
+    {
+      "id": "notif-1d232bc3",
+      "userId": "user-2",
+      "senderId": "user-82a76e35",
+      "type": "collaboration_accepted",
+      "title": "Collaboration Accepted!",
+      "message": "You were welcomed into the \"Edge AI Wildlife Intrusion Alarm for Western Ghats Areca Groves\" project workspace!",
+      "linkTab": "collaboration",
+      "linkId": "ws-5e9c79c7",
+      "read": false,
+      "createdAt": "2026-11-21T18:32:52.730Z"
+    },
+    {
+      "id": "notif-c46da59c",
+      "userId": "user-82a76e35",
+      "senderId": "user-2",
+      "type": "collaboration_request",
+      "title": "New Collaboration Request",
+      "message": "Ananya Hegde (Agricultural Engineering) wants to join \"Edge AI Wildlife Intrusion Alarm for...\" as Agricultural Field Deployment Lead.",
+      "linkTab": "collaboration",
+      "linkId": "ws-5e9c79c7",
+      "read": false,
+      "createdAt": "2026-11-21T18:32:52.726Z"
+    },
+    {
+      "id": "notif-01cea97f",
+      "userId": "user-82a76e35",
+      "senderId": "user-2",
+      "type": "comment",
+      "title": "New Comment on your Idea",
+      "message": "Ananya Hegde commented: \"Prajwal, our agri team tested a passive infrared fence in Mi...\"",
+      "linkTab": "home",
+      "linkId": "idea-169a8a5a",
+      "read": false,
+      "createdAt": "2026-11-21T18:32:52.721Z"
+    },
+    {
+      "id": "notif-1fbeafd8",
+      "userId": "user-82a76e35",
+      "senderId": "user-2",
+      "type": "like",
+      "title": "New Like on your Idea",
+      "message": "Ananya Hegde liked your idea \"Edge AI Wildlife Intrusion Alarm for Wes...\"",
+      "linkTab": "home",
+      "linkId": "idea-169a8a5a",
+      "read": false,
+      "createdAt": "2026-11-21T18:32:52.715Z"
+    },
+    {
+      "id": "notif-1",
+      "userId": "user-1",
+      "senderId": "user-2",
+      "type": "collaboration_accepted",
+      "title": "Collaboration Accepted!",
+      "message": "Ananya Hegde welcomed you to the ArecaGuard Drone Spraying System workspace.",
+      "linkTab": "collaboration",
+      "linkId": "ws-1",
+      "read": false,
+      "createdAt": "2026-11-21T13:23:14.004Z"
+    },
+    {
+      "id": "notif-2",
+      "userId": "user-1",
+      "senderId": "user-3",
+      "type": "like",
+      "title": "New Like on your Idea",
+      "message": "Karthik Bhat liked your idea \"Autonomous Drone Detection\".",
+      "linkTab": "feed",
+      "linkId": "idea-1",
+      "read": true,
+      "createdAt": "2026-11-21T10:23:14.004Z"
+    }
+  ],
+  "otps": [],
+  "reports": [
+    {
+      "id": "rep-d34d36a8",
+      "reporterId": "user-516fd2e2",
+      "targetType": "idea",
+      "targetId": "idea-1",
+      "category": "Spam",
+      "description": "Testing safety reporting system",
+      "status": "resolved",
+      "actionTaken": "dismissed",
+      "resolvedBy": "user-admin",
+      "createdAt": "2026-11-23T15:32:29.460Z",
+      "resolvedAt": "2026-11-23T15:32:29.515Z"
+    },
+    {
+      "id": "rep-24fceb53",
+      "reporterId": "user-82a76e35",
+      "targetType": "idea",
+      "targetId": "idea-1",
+      "category": "Spam",
+      "description": "Testing safety reporting system",
+      "status": "resolved",
+      "actionTaken": "dismissed",
+      "resolvedBy": "user-admin",
+      "createdAt": "2026-11-21T18:32:52.743Z",
+      "resolvedAt": "2026-11-21T18:32:52.802Z"
+    },
+    {
+      "id": "rep-sample-1",
+      "reporterId": "user-1",
+      "targetType": "idea",
+      "targetId": "idea-3",
+      "category": "Spam",
+      "description": "Sample moderation check for review testing.",
+      "status": "pending",
+      "actionTaken": null,
+      "resolvedBy": null,
+      "createdAt": "2026-11-20T18:23:14.118Z"
+    }
+  ],
+  "blockedUsers": [],
+  "moderationActions": [
+    {
+      "id": "mod-c42c1129",
+      "adminId": "user-admin",
+      "actionType": "dismissed",
+      "targetType": "idea",
+      "targetId": "idea-1",
+      "reason": "Testing safety reporting system",
+      "createdAt": "2026-11-23T15:32:29.515Z"
+    },
+    {
+      "id": "mod-41e1b3b0",
+      "adminId": "user-admin",
+      "actionType": "dismissed",
+      "targetType": "idea",
+      "targetId": "idea-1",
+      "reason": "Testing safety reporting system",
+      "createdAt": "2026-11-21T18:32:52.802Z"
+    }
+  ]
+}
