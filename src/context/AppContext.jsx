@@ -21,7 +21,7 @@ const TAB_TO_PATH = {
   messages: '/messages',
   notifications: '/notifications',
   profile: '/profile',
-  bookmarks: '/profile',
+  bookmarks: '/bookmarks',
   settings: '/settings',
   admin: '/admin'
 };
@@ -36,6 +36,20 @@ export const AppProvider = ({ children }) => {
     if (saved === 'dark' || saved === 'light') return saved;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
+
+  // Layout view mode: 'feed' (classic Twitter 3-column) or 'deck' (TweetDeck multi-column)
+  const [viewMode, setViewMode] = useState(() => {
+    const saved = localStorage.getItem('ideon_view_mode');
+    return saved === 'deck' ? 'deck' : 'feed';
+  });
+
+  const toggleViewMode = useCallback(() => {
+    setViewMode(prev => {
+      const next = prev === 'deck' ? 'feed' : 'deck';
+      localStorage.setItem('ideon_view_mode', next);
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -101,6 +115,7 @@ export const AppProvider = ({ children }) => {
     if (path.startsWith('/collaboration') || path.startsWith('/projects')) return 'collaboration';
     if (path.startsWith('/messages')) return 'messages';
     if (path.startsWith('/notifications')) return 'notifications';
+    if (path.startsWith('/bookmarks')) return 'bookmarks';
     if (path.startsWith('/profile')) return 'profile';
     if (path.startsWith('/settings')) return 'settings';
     if (path.startsWith('/admin')) return 'admin';
@@ -588,6 +603,9 @@ export const AppProvider = ({ children }) => {
       value={{
         theme,
         toggleTheme,
+        viewMode,
+        setViewMode,
+        toggleViewMode,
         currentUser,
         setCurrentUser,
         currentUserId: currentUser?.id || null,

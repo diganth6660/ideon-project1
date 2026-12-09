@@ -92,9 +92,9 @@ export default function OnboardingModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs">
-      <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 md:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="w-full max-w-lg bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] rounded-3xl p-6 md:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
           <div className="flex items-center space-x-2">
             <Sparkles size={17} />
             <h3 className="font-extrabold text-base text-zinc-950 dark:text-zinc-50">
@@ -122,7 +122,7 @@ export default function OnboardingModal() {
         {step === 1 && (
           <div className="space-y-4">
             {/* Profile Photo Upload Section */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+            <div className="p-4 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
               <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 block">
                 Student Profile Photo
               </span>
@@ -150,7 +150,7 @@ export default function OnboardingModal() {
                     />
                     <label
                       htmlFor="onboarding-photo-upload"
-                      className="px-3 py-1.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold cursor-pointer hover:opacity-90 transition-opacity flex items-center space-x-1 shrink-0"
+                      className="px-3 py-1.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold cursor-pointer hover:opacity-90 transition-opacity flex items-center space-x-1 shrink-0"
                     >
                       <Upload size={12} />
                       <span>{avatarPreview ? 'Change Photo' : 'Upload Photo'}</span>
@@ -160,7 +160,7 @@ export default function OnboardingModal() {
                       <button
                         type="button"
                         onClick={handleRemovePhoto}
-                        className="px-2.5 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center space-x-1"
+                        className="px-2.5 py-1.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-zinc-700 dark:text-zinc-300 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center space-x-1"
                       >
                         <Trash2 size={12} />
                         <span>Remove</span>
@@ -189,7 +189,7 @@ export default function OnboardingModal() {
               <select
                 value={selectedCourse}
                 onChange={(e) => setSelectedCourse(e.target.value)}
-                className="w-full p-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                className="w-full p-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
               >
                 {courses.map(c => (
                   <option key={c.id} value={c.name}>{c.name}</option>
@@ -211,7 +211,7 @@ export default function OnboardingModal() {
                     className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all text-left ${
                       selectedYear === yr
                         ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white font-bold'
-                        : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+                        : 'bg-[#F5F8FA] dark:bg-[#192734] border-[#E1E8ED] dark:border-[#38444D] text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     {yr}
@@ -224,7 +224,7 @@ export default function OnboardingModal() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="px-5 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs flex items-center space-x-1 shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs flex items-center space-x-1 shadow-sm"
               >
                 <span>Next: Technical Skills</span>
                 <ArrowRight size={13} />
@@ -256,7 +256,7 @@ export default function OnboardingModal() {
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all flex items-center space-x-1 ${
                       isSelected
                         ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white font-bold'
-                        : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+                        : 'bg-[#F5F8FA] dark:bg-[#192734] border-[#E1E8ED] dark:border-[#38444D] text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     {isSelected && <Check size={12} />}
@@ -277,7 +277,7 @@ export default function OnboardingModal() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="px-5 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs flex items-center space-x-1 shadow-sm"
+                className="px-5 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs flex items-center space-x-1 shadow-sm"
               >
                 <span>Next: Project Interests</span>
                 <ArrowRight size={13} />
@@ -309,7 +309,7 @@ export default function OnboardingModal() {
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all flex items-center space-x-1 ${
                       isSelected
                         ? 'bg-black text-white dark:bg-white dark:text-black border-black dark:border-white font-bold'
-                        : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+                        : 'bg-[#F5F8FA] dark:bg-[#192734] border-[#E1E8ED] dark:border-[#38444D] text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     {isSelected && <Check size={12} />}
@@ -330,7 +330,7 @@ export default function OnboardingModal() {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="px-6 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs shadow-md hover:opacity-90"
+                className="px-6 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs shadow-md hover:opacity-90"
               >
                 Complete & Explore IDEON
               </button>

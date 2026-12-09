@@ -56,7 +56,7 @@ export default function NotificationsView() {
   return (
     <div className="w-full pb-20">
       {/* Top Header */}
-      <div className="sticky top-0 z-20 bg-white/90 dark:bg-black/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 px-4 py-4">
+      <div className="sticky top-0 z-20 bg-white/95 dark:bg-[#15202B]/95 backdrop-blur border-b border-[#E1E8ED] dark:border-[#38444D] px-4 py-4">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-lg md:text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 flex items-center space-x-2">
@@ -70,7 +70,7 @@ export default function NotificationsView() {
 
           <button
             onClick={markAllNotificationsAsRead}
-            className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 transition-colors flex items-center space-x-1"
+            className="text-xs font-semibold px-3 py-1.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 transition-colors flex items-center space-x-1"
           >
             <Check size={13} />
             <span>Mark all read</span>
@@ -118,7 +118,7 @@ export default function NotificationsView() {
                 }`}
               >
                 {/* Icon Badge */}
-                <div className="w-10 h-10 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-center shrink-0">
                   {getIcon(notif.type)}
                 </div>
 

@@ -101,7 +101,7 @@ export default function SettingsView() {
 
   return (
     <div className="w-full p-4 md:p-6 space-y-6 pb-24">
-      <div className="pb-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+      <div className="pb-4 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between">
         <div>
           <h1 className="text-xl font-black tracking-tight text-zinc-900 dark:text-white flex items-center space-x-2">
             <Settings size={20} />
@@ -113,7 +113,7 @@ export default function SettingsView() {
         </div>
         <button
           onClick={logout}
-          className="px-3.5 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 flex items-center space-x-1.5"
+          className="px-3.5 py-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-bold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 flex items-center space-x-1.5"
         >
           <LogOut size={14} />
           <span>Sign Out</span>
@@ -121,7 +121,7 @@ export default function SettingsView() {
       </div>
 
       {/* Appearance */}
-      <section className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between">
+      <section className="p-5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-zinc-50/50 dark:bg-zinc-900/40 flex items-center justify-between">
         <div>
           <h2 className="text-sm font-bold text-zinc-900 dark:text-white">Website Theme</h2>
           <p className="text-xs text-zinc-500">
@@ -130,7 +130,7 @@ export default function SettingsView() {
         </div>
         <button
           onClick={toggleTheme}
-          className="px-4 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold flex items-center space-x-2"
+          className="px-4 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold flex items-center space-x-2"
         >
           {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           <span>Switch to {theme === 'dark' ? 'Light' : 'Dark'}</span>
@@ -138,7 +138,7 @@ export default function SettingsView() {
       </section>
 
       {/* Profile Photo */}
-      <section className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
+      <section className="p-5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] space-y-4">
         <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center space-x-2">
           <Camera size={16} />
           <span>Profile Photo</span>
@@ -157,7 +157,7 @@ export default function SettingsView() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-3.5 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold"
+                className="px-3.5 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold"
               >
                 Upload New Photo
               </button>
@@ -165,7 +165,7 @@ export default function SettingsView() {
                 <button
                   type="button"
                   onClick={removeProfilePhoto}
-                  className="px-3.5 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center space-x-1"
+                  className="px-3.5 py-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center space-x-1"
                 >
                   <Trash2 size={13} />
                   <span>Remove</span>
@@ -181,7 +181,7 @@ export default function SettingsView() {
       </section>
 
       {/* Edit Profile Details */}
-      <form onSubmit={handleSaveProfile} className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
+      <form onSubmit={handleSaveProfile} className="p-5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] space-y-4">
         <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center space-x-2">
           <User size={16} />
           <span>Student Profile Information</span>
@@ -194,7 +194,7 @@ export default function SettingsView() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             />
           </div>
           <div>
@@ -202,7 +202,7 @@ export default function SettingsView() {
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             >
               <option value="1st Year">1st Year</option>
               <option value="2nd Year">2nd Year</option>
@@ -218,7 +218,7 @@ export default function SettingsView() {
           <select
             value={course}
             onChange={(e) => setCourse(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
           >
             {courses.map(c => (
               <option key={c.id || c.name} value={c.name}>{c.name}</option>
@@ -232,7 +232,7 @@ export default function SettingsView() {
             rows={3}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
           />
         </div>
 
@@ -244,7 +244,7 @@ export default function SettingsView() {
               value={skillsInput}
               onChange={(e) => setSkillsInput(e.target.value)}
               placeholder="React, Python, IoT, CAD"
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             />
           </div>
           <div>
@@ -254,7 +254,7 @@ export default function SettingsView() {
               value={interestsInput}
               onChange={(e) => setInterestsInput(e.target.value)}
               placeholder="AgriTech, Robotics, AI"
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             />
           </div>
         </div>
@@ -266,7 +266,7 @@ export default function SettingsView() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="px-5 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold disabled:opacity-50"
           >
             {savingProfile ? 'Saving...' : 'Save Profile'}
           </button>
@@ -274,20 +274,20 @@ export default function SettingsView() {
       </form>
 
       {/* Change Password */}
-      <form onSubmit={handleChangePassword} className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-4">
+      <form onSubmit={handleChangePassword} className="p-5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] space-y-4">
         <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center space-x-2">
           <Lock size={16} />
           <span>Security & Password</span>
         </h2>
 
         {pwErr && (
-          <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-xs flex items-center space-x-2">
+          <div className="p-3 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-xs flex items-center space-x-2">
             <AlertCircle size={14} />
             <span>{pwErr}</span>
           </div>
         )}
         {pwMsg && (
-          <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-xs flex items-center space-x-2">
+          <div className="p-3 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-xs flex items-center space-x-2">
             <CheckCircle2 size={14} />
             <span>{pwMsg}</span>
           </div>
@@ -299,7 +299,7 @@ export default function SettingsView() {
             value={currentPassword}
             onChange={(e) => setCurrentPassword(e.target.value)}
             placeholder="Current password"
-            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white"
+            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white"
             required
           />
           <input
@@ -307,7 +307,7 @@ export default function SettingsView() {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             placeholder="New password (min 6 chars)"
-            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white"
+            className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white"
             required
           />
         </div>
@@ -315,14 +315,14 @@ export default function SettingsView() {
         <button
           type="submit"
           disabled={savingPw}
-          className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-900"
+          className="px-4 py-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-bold hover:bg-zinc-100 dark:hover:bg-zinc-900"
         >
           {savingPw ? 'Updating...' : 'Update Password'}
         </button>
       </form>
 
       {/* Blocked Users */}
-      <section className="p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 space-y-3">
+      <section className="p-5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
         <h2 className="text-sm font-bold text-zinc-900 dark:text-white flex items-center space-x-2">
           <Shield size={16} />
           <span>Blocked Users ({blockedUsersList.length})</span>
@@ -332,11 +332,11 @@ export default function SettingsView() {
         ) : (
           <div className="space-y-2">
             {blockedUsersList.map(u => (
-              <div key={u.id} className="flex items-center justify-between p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+              <div key={u.id} className="flex items-center justify-between p-3 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]">
                 <span className="text-xs font-semibold">{u.name} (@{u.username})</span>
                 <button
                   onClick={() => unblockUser(u.id)}
-                  className="text-xs font-bold px-3 py-1 rounded-lg border border-zinc-300 dark:border-zinc-700"
+                  className="text-xs font-bold px-3 py-1 rounded-lg border border-[#E1E8ED] dark:border-[#38444D]"
                 >
                   Unblock
                 </button>

@@ -88,9 +88,9 @@ export default function CreateIdeaModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-2xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl my-8 overflow-hidden">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] rounded-2xl shadow-2xl my-8 overflow-hidden">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between">
           <div>
             <h2 className="text-lg font-black tracking-tight text-zinc-950 dark:text-zinc-50 flex items-center space-x-2">
               <Sparkles size={18} />
@@ -121,7 +121,7 @@ export default function CreateIdeaModal() {
                 if (errors.title) setErrors({ ...errors, title: null });
               }}
               placeholder="e.g. Autonomous Arecanut Spraying Quadcopter for Coastal Plantations"
-              className={`w-full px-3.5 py-2.5 rounded-xl text-xs md:text-sm bg-zinc-50 dark:bg-zinc-900 border ${errors.title ? 'border-red-500' : 'border-zinc-300 dark:border-zinc-800'} text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white`}
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs md:text-sm bg-[#F5F8FA] dark:bg-[#192734] border ${errors.title ? 'border-red-500' : 'border-zinc-300 dark:border-zinc-800'} text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white`}
             />
             {errors.title && (
               <p className="text-[11px] text-red-500 font-medium flex items-center space-x-1">
@@ -139,7 +139,7 @@ export default function CreateIdeaModal() {
               <select
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+                className="w-full px-3 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
               >
                 {courses.map((c) => (
                   <option key={c.id} value={c.name}>
@@ -155,7 +155,7 @@ export default function CreateIdeaModal() {
               <select
                 value={stage}
                 onChange={(e) => setStage(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+                className="w-full px-3 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
               >
                 <option value="Idea Phase">Idea Phase (Concept)</option>
                 <option value="Concept Validation">Concept Validation (Research &amp; Lit Review)</option>
@@ -177,7 +177,7 @@ export default function CreateIdeaModal() {
                 if (errors.problem) setErrors({ ...errors, problem: null });
               }}
               placeholder="What pain point, regional challenge, or technical bottleneck are you tackling?"
-              className={`w-full px-3.5 py-2.5 rounded-xl text-xs md:text-sm bg-zinc-50 dark:bg-zinc-900 border ${errors.problem ? 'border-red-500' : 'border-zinc-300 dark:border-zinc-800'} text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white`}
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs md:text-sm bg-[#F5F8FA] dark:bg-[#192734] border ${errors.problem ? 'border-red-500' : 'border-zinc-300 dark:border-zinc-800'} text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white`}
             />
             {errors.problem && (
               <p className="text-[11px] text-red-500 font-medium flex items-center space-x-1">
@@ -198,7 +198,7 @@ export default function CreateIdeaModal() {
                 if (errors.solution) setErrors({ ...errors, solution: null });
               }}
               placeholder="How does your technology, engineering approach, or design solve this?"
-              className={`w-full px-3.5 py-2.5 rounded-xl text-xs md:text-sm bg-zinc-50 dark:bg-zinc-900 border ${errors.solution ? 'border-red-500' : 'border-zinc-300 dark:border-zinc-800'} text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white`}
+              className={`w-full px-3.5 py-2.5 rounded-xl text-xs md:text-sm bg-[#F5F8FA] dark:bg-[#192734] border ${errors.solution ? 'border-red-500' : 'border-zinc-300 dark:border-zinc-800'} text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white`}
             />
             {errors.solution && (
               <p className="text-[11px] text-red-500 font-medium flex items-center space-x-1">
@@ -218,7 +218,7 @@ export default function CreateIdeaModal() {
                 onChange={(e) => setSkillInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddSkill())}
                 placeholder="e.g. PyTorch, SolidWorks, KiCAD, React, ESP32, FEA..."
-                className="flex-1 px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none"
+                className="flex-1 px-3 py-2 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none"
               />
               <button type="button" onClick={handleAddSkill} className="px-3 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-bold hover:bg-zinc-300 dark:hover:bg-zinc-700">
                 Add Skill
@@ -248,7 +248,7 @@ export default function CreateIdeaModal() {
                 onChange={(e) => setTagInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), handleAddTag())}
                 placeholder="Add tags (e.g. AgriTech, IoT, CleanMobility, Web3)..."
-                className="flex-1 px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none"
+                className="flex-1 px-3 py-2 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none"
               />
               <button type="button" onClick={handleAddTag} className="px-3 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 text-xs font-bold hover:bg-zinc-300 dark:hover:bg-zinc-700">
                 Add Tag
@@ -269,7 +269,7 @@ export default function CreateIdeaModal() {
           </div>
 
           {/* Collaboration Checkbox & Description */}
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/40 space-y-3">
+          <div className="p-4 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-zinc-50/60 dark:bg-zinc-900/40 space-y-3">
             <label className="flex items-center space-x-2.5 cursor-pointer">
               <input
                 type="checkbox"
@@ -289,24 +289,24 @@ export default function CreateIdeaModal() {
                   value={collaboratorsNeededDesc}
                   onChange={(e) => setCollaboratorsNeededDesc(e.target.value)}
                   placeholder="e.g. Need 1 Mechanical student for CAD/FEA and 1 MBA student for pitch deck"
-                  className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
                 />
               </div>
             )}
           </div>
 
           {/* Footer Submit */}
-          <div className="pt-2 flex items-center justify-end space-x-3 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="pt-2 flex items-center justify-end space-x-3 border-t border-[#E1E8ED] dark:border-[#38444D]">
             <button
               type="button"
               onClick={() => setShowCreateIdeaModal(false)}
-              className="px-4 py-2.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold shadow hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all active:scale-[0.98]"
+              className="px-6 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold shadow hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all active:scale-[0.98]"
             >
               Publish Idea to AIET Feed
             </button>

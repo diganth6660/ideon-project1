@@ -29,9 +29,9 @@ export default function JoinRequestModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-      <div className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4 shadow-2xl">
+      <div className="w-full max-w-lg bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] rounded-2xl p-6 space-y-4 shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E1E8ED] dark:border-[#38444D]">
           <div>
             <h3 className="font-extrabold text-base text-zinc-950 dark:text-zinc-50 flex items-center space-x-1.5">
               <Users size={17} />
@@ -50,7 +50,7 @@ export default function JoinRequestModal() {
         </div>
 
         {/* Idea Target Info */}
-        <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
+        <div className="p-3 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] space-y-1">
           <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             Project
           </div>
@@ -78,7 +78,7 @@ export default function JoinRequestModal() {
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="e.g. Embedded Telemetry Lead, CAD Designer, React Frontend Developer..."
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             />
           </div>
 
@@ -91,11 +91,11 @@ export default function JoinRequestModal() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={`Hi! As an ${currentUser.course} student, I can help build... (mention your relevant coursework or past projects)`}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             />
           </div>
 
-          <div className="pt-2 flex items-center justify-end space-x-2 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="pt-2 flex items-center justify-end space-x-2 border-t border-[#E1E8ED] dark:border-[#38444D]">
             <button
               type="button"
               onClick={() => setJoinRequestModalIdea(null)}
@@ -106,7 +106,7 @@ export default function JoinRequestModal() {
             <button
               type="submit"
               disabled={!role.trim()}
-              className="px-5 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs disabled:opacity-40 hover:opacity-90 transition-opacity flex items-center space-x-1.5"
+              className="px-5 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs disabled:opacity-40 hover:opacity-90 transition-opacity flex items-center space-x-1.5"
             >
               <Send size={13} />
               <span>Send Collaboration Pitch</span>

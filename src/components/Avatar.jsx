@@ -33,7 +33,7 @@ export default function Avatar({
     <div
       onClick={onClick}
       title={title || name}
-      className={`relative rounded-full shrink-0 overflow-hidden select-none flex items-center justify-center font-bold tracking-tight border border-zinc-200 dark:border-zinc-800 ${
+      className={`relative rounded-full shrink-0 overflow-hidden select-none flex items-center justify-center font-bold tracking-tight border border-[#E1E8ED] dark:border-[#38444D] ${
         onClick ? 'cursor-pointer hover:opacity-90 transition-opacity' : ''
       } ${containerSize} ${className}`}
     >
@@ -45,7 +45,7 @@ export default function Avatar({
           className="w-full h-full object-cover rounded-full"
         />
       ) : (
-        <div className="w-full h-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 flex items-center justify-center font-bold">
+        <div className="w-full h-full bg-[#1DA1F2] text-white flex items-center justify-center font-bold">
           {initials && initials.length > 0 ? (
             <span>{initials}</span>
           ) : (

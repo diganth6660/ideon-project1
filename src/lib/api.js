@@ -36,28 +36,10 @@ async function request(endpoint, options = {}) {
 }
 
 export const api = {
-  // Authentication & Verification
+  // Authentication
   auth: {
     register: (payload) =>
       request('/auth/register', { method: 'POST', body: JSON.stringify(payload) }),
-
-    registerIntent: (payload) =>
-      request('/auth/register-intent', { method: 'POST', body: JSON.stringify(payload) }),
-
-    resendEmailOtp: (email) =>
-      request('/auth/resend-email-otp', { method: 'POST', body: JSON.stringify({ email }) }),
-
-    resendSmsOtp: (phone) =>
-      request('/auth/resend-sms-otp', { method: 'POST', body: JSON.stringify({ phone }) }),
-
-    verifyEmailOtp: (payload) =>
-      request('/auth/verify-email-otp', { method: 'POST', body: JSON.stringify(payload) }),
-
-    verifySmsOtp: (payload) =>
-      request('/auth/verify-sms-otp', { method: 'POST', body: JSON.stringify(payload) }),
-
-    completeRegistration: (payload) =>
-      request('/auth/complete-registration', { method: 'POST', body: JSON.stringify(payload) }),
 
     login: (credentials) =>
       request('/auth/login', { method: 'POST', body: JSON.stringify(credentials) }),
@@ -68,8 +50,8 @@ export const api = {
     getMe: () =>
       request('/auth/me'),
 
-    forgotPassword: (email) =>
-      request('/auth/forgot-password', { method: 'POST', body: JSON.stringify({ email }) }),
+    forgotPassword: (payload) =>
+      request('/auth/forgot-password', { method: 'POST', body: JSON.stringify(payload) }),
 
     resetPassword: (payload) =>
       request('/auth/reset-password', { method: 'POST', body: JSON.stringify(payload) }),

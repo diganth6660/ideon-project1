@@ -52,9 +52,9 @@ export default function MessagesView() {
   };
 
   return (
-    <div className="w-full h-[calc(100vh-60px)] md:h-screen flex flex-col overflow-hidden bg-white dark:bg-black">
+    <div className="w-full h-[calc(100vh-60px)] md:h-screen flex flex-col overflow-hidden bg-white dark:bg-[#15202B]">
       {/* Top Header */}
-      <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between shrink-0">
+      <div className="p-4 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between shrink-0">
         <div className="flex items-center space-x-2">
           {mobileChatOpen && (
             <button
@@ -77,7 +77,7 @@ export default function MessagesView() {
 
         <button
           onClick={() => setShowNewChatModal(true)}
-          className="px-3 py-1.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 flex items-center space-x-1"
+          className="px-3 py-1.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold hover:opacity-90 flex items-center space-x-1"
         >
           <Plus size={14} />
           <span>New Chat</span>
@@ -90,10 +90,10 @@ export default function MessagesView() {
         <div
           className={`${
             mobileChatOpen ? 'hidden md:flex' : 'flex'
-          } flex-col w-full md:w-80 lg:w-88 border-r border-zinc-200 dark:border-zinc-800 overflow-y-auto shrink-0`}
+          } flex-col w-full md:w-80 lg:w-88 border-r border-[#E1E8ED] dark:border-[#38444D] overflow-y-auto shrink-0`}
         >
           {/* Search conversations */}
-          <div className="p-3 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="p-3 border-b border-[#E1E8ED] dark:border-[#38444D]">
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
               <input
@@ -101,7 +101,7 @@ export default function MessagesView() {
                 value={searchConv}
                 onChange={(e) => setSearchConv(e.target.value)}
                 placeholder="Search messages or students..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none"
+                className="w-full pl-9 pr-3 py-1.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
               />
             </div>
           </div>
@@ -119,7 +119,7 @@ export default function MessagesView() {
                   onClick={() => selectConversation(conv.id)}
                   className={`p-3.5 cursor-pointer transition-colors flex items-start space-x-3 ${
                     isSelected
-                      ? 'bg-zinc-100 dark:bg-zinc-900'
+                      ? 'bg-[#F5F8FA] dark:bg-[#192734]'
                       : 'hover:bg-zinc-50 dark:hover:bg-zinc-950/60'
                   }`}
                 >
@@ -163,12 +163,12 @@ export default function MessagesView() {
         <div
           className={`${
             !mobileChatOpen ? 'hidden md:flex' : 'flex'
-          } flex-1 flex-col h-full bg-white dark:bg-black overflow-hidden`}
+          } flex-1 flex-col h-full bg-white dark:bg-[#15202B] overflow-hidden`}
         >
           {activeConv && participant ? (
             <>
               {/* Active Chat Header */}
-              <div className="p-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50/70 dark:bg-zinc-950/70 shrink-0">
+              <div className="p-3.5 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between bg-zinc-50/70 dark:bg-zinc-950/70 shrink-0">
                 <div
                   onClick={() => navigateToProfile(participant.id)}
                   className="flex items-center space-x-3 cursor-pointer"
@@ -186,7 +186,7 @@ export default function MessagesView() {
 
                 <button
                   onClick={() => navigateToProfile(participant.id)}
-                  className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
+                  className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
                 >
                   View Profile
                 </button>
@@ -205,7 +205,7 @@ export default function MessagesView() {
                         className={`max-w-md p-3.5 rounded-2xl text-xs md:text-sm ${
                           isMe
                             ? 'bg-black text-white dark:bg-white dark:text-black rounded-tr-xs'
-                            : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 rounded-tl-xs border border-zinc-200 dark:border-zinc-800'
+                            : 'bg-[#F5F8FA] dark:bg-[#192734] text-zinc-900 dark:text-zinc-100 rounded-tl-xs border border-[#E1E8ED] dark:border-[#38444D]'
                         }`}
                       >
                         <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>
@@ -219,18 +219,18 @@ export default function MessagesView() {
               </div>
 
               {/* Message Composer */}
-              <form onSubmit={handleSend} className="p-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center space-x-2 shrink-0">
+              <form onSubmit={handleSend} className="p-3 border-t border-[#E1E8ED] dark:border-[#38444D] flex items-center space-x-2 shrink-0">
                 <input
                   type="text"
                   value={messageText}
                   onChange={(e) => setMessageText(e.target.value)}
                   placeholder={`Message ${participant.name.split(' ')[0]}...`}
-                  className="flex-1 px-4 py-2.5 rounded-xl text-xs md:text-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+                  className="flex-1 px-4 py-2.5 rounded-xl text-xs md:text-sm bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
                 />
                 <button
                   type="submit"
                   disabled={!messageText.trim()}
-                  className="px-4 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs disabled:opacity-40 hover:opacity-90 transition-opacity flex items-center space-x-1"
+                  className="px-4 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs disabled:opacity-40 hover:opacity-90 transition-opacity flex items-center space-x-1"
                 >
                   <Send size={13} />
                   <span>Send</span>
@@ -249,8 +249,8 @@ export default function MessagesView() {
       {/* New Chat Modal */}
       {showNewChatModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="w-full max-w-md bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] rounded-2xl p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
               <h3 className="font-bold text-sm text-zinc-900 dark:text-white">
                 Start Chat with AIET Student
               </h3>
@@ -273,7 +273,7 @@ export default function MessagesView() {
                       setShowNewChatModal(false);
                       setMobileChatOpen(true);
                     }}
-                    className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 cursor-pointer flex items-center space-x-3"
+                    className="p-3 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-100 dark:hover:bg-zinc-900 cursor-pointer flex items-center space-x-3"
                   >
                     <Avatar user={u} size="sm" />
                     <div className="min-w-0">

@@ -5,22 +5,21 @@ import IdeaCard from './IdeaCard';
 import Avatar from './Avatar';
 import { validateAndProcessImage } from '../utils/imageUtils';
 import {
-  User,
   GraduationCap,
   MapPin,
-  Calendar,
-  Sparkles,
   Edit3,
   MessageCircle,
   FolderKanban,
   Lightbulb,
   Bookmark,
-  CheckCircle2,
   X,
   Upload,
   Camera,
   Trash2,
-  AlertCircle
+  AlertCircle,
+  MessageSquare,
+  Image as ImageIcon,
+  ArrowLeft
 } from 'lucide-react';
 
 export default function ProfileView() {
@@ -34,27 +33,29 @@ export default function ProfileView() {
     startConversationWith,
     updateProfile,
     navigateToWorkspace,
-    setShowAuthModal
+    navigateToIdea,
+    setShowAuthModal,
+    setActiveTab
   } = useApp();
 
-  const [activeTab, setActiveTab] = useState('ideas'); // 'ideas' | 'projects' | 'saved'
+  const [activeTab, setProfileTab] = useState('ideas'); // 'ideas' | 'replies' | 'media' | 'projects' | 'saved'
   const [showEditModal, setShowEditModal] = useState(false);
 
-  // Determine which student profile to display
   const profileUser = routeUsername
-    ? users.find(u => u.username?.toLowerCase() === routeUsername.toLowerCase()) || (currentUser?.username?.toLowerCase() === routeUsername.toLowerCase() ? currentUser : null)
+    ? users.find(u => u.username?.toLowerCase() === routeUsername.toLowerCase()) ||
+      (currentUser?.username?.toLowerCase() === routeUsername.toLowerCase() ? currentUser : null)
     : (activeProfileUserId ? users.find(u => u.id === activeProfileUserId) : currentUser);
 
   if (!profileUser) {
     return (
       <div className="p-10 text-center space-y-3">
-        <p className="text-sm font-bold text-zinc-900 dark:text-white">
+        <p className="text-sm font-bold text-[#14171A] dark:text-white">
           {routeUsername ? `Student @${routeUsername} not found.` : 'Sign in to view your student profile.'}
         </p>
         {!currentUser && !routeUsername && (
           <button
             onClick={() => setShowAuthModal(true)}
-            className="px-5 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold"
+            className="px-5 py-2 rounded-full bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold"
           >
             Sign In / Register
           </button>
@@ -65,7 +66,6 @@ export default function ProfileView() {
 
   const isMe = currentUser?.id === profileUser.id;
 
-  // Edit form state
   const [bioInput, setBioInput] = useState(profileUser.bio || '');
   const [skillsInput, setSkillsInput] = useState((profileUser.skills || []).join(', '));
   const [interestsInput, setInterestsInput] = useState((profileUser.interests || []).join(', '));
@@ -73,7 +73,6 @@ export default function ProfileView() {
   const [uploadError, setUploadError] = useState('');
   const fileInputRef = useRef(null);
 
-  // Sync state when edit modal opens
   const openEditModal = () => {
     setBioInput(profileUser.bio || '');
     setSkillsInput((profileUser.skills || []).join(', '));
@@ -86,7 +85,6 @@ export default function ProfileView() {
   const handleImageChange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
     try {
       setUploadError('');
       const dataUrl = await validateAndProcessImage(file);
@@ -101,27 +99,22 @@ export default function ProfileView() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  // Ideas posted by this student
   const postedIdeas = ideas.filter(i => i.authorId === profileUser.id);
-
-  // Projects collaborated by this student
-  const collaboratedWorkspaces = workspaces.filter(w =>
-    w.members.some(m => m.studentId === profileUser.id)
+  const mediaIdeas = postedIdeas.filter(i => !!i.imageUrl);
+  const userReplies = ideas.flatMap(idea =>
+    (idea.comments || [])
+      .filter(c => c.authorId === profileUser.id)
+      .map(c => ({ ...c, ideaTitle: idea.title, ideaId: idea.id }))
   );
-
-  // Bookmarked ideas (only available for current user)
+  const collaboratedWorkspaces = workspaces.filter(w =>
+    (w.members || []).some(m => m.studentId === profileUser.id)
+  );
   const savedIdeas = ideas.filter(i => i.bookmarkedByMe);
 
   const handleSaveProfile = (e) => {
     e.preventDefault();
-    const skillsArr = skillsInput
-      .split(',')
-      .map(s => s.trim())
-      .filter(Boolean);
-    const interestsArr = interestsInput
-      .split(',')
-      .map(s => s.trim())
-      .filter(Boolean);
+    const skillsArr = skillsInput.split(',').map(s => s.trim()).filter(Boolean);
+    const interestsArr = interestsInput.split(',').map(s => s.trim()).filter(Boolean);
 
     updateProfile({
       bio: bioInput.trim(),
@@ -134,241 +127,252 @@ export default function ProfileView() {
 
   return (
     <div className="w-full pb-20">
-      {/* Profile Header Banner */}
-      <div className="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black">
-        {/* Banner Graphic - Monochrome Geometric */}
-        <div className="h-32 bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 relative px-6 flex items-end pb-3">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-zinc-400">
-            AIET Mijar Student Portfolio • ID #{profileUser.id}
+      {/* Classic Twitter Sticky Profile Top Bar */}
+      <div className="sticky top-0 z-20 bg-white/95 dark:bg-[#15202B]/95 backdrop-blur border-b border-[#E1E8ED] dark:border-[#38444D] px-4 py-2 flex items-center space-x-4">
+        <button
+          onClick={() => setActiveTab('home')}
+          className="p-1.5 rounded-full hover:bg-[#E8F5FE] dark:hover:bg-[#192734] text-[#1DA1F2]"
+          title="Back to Home"
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <div>
+          <h2 className="text-sm font-extrabold text-[#14171A] dark:text-white leading-tight">
+            {profileUser.name}
+          </h2>
+          <p className="text-[11px] text-[#657786] dark:text-[#8899A6]">
+            {postedIdeas.length} {postedIdeas.length === 1 ? 'Idea' : 'Ideas'}
+          </p>
+        </div>
+      </div>
+
+      {/* Profile Header & Banner */}
+      <div className="border-b border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B]">
+        {/* Classic Twitter Blue Banner */}
+        <div className="h-36 sm:h-44 bg-[#1DA1F2] relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-tr from-[#1A91DA] via-[#1DA1F2] to-[#4AB3F4] opacity-90" />
+          <div className="absolute bottom-2.5 right-4 text-[10px] font-semibold text-white/85 tracking-wide">
+            IDEON · AIET Mijar
           </div>
         </div>
 
-        {/* Profile Info */}
-        <div className="px-5 md:px-6 pb-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 -mt-12">
-            {/* Big Avatar */}
+        {/* Profile Details */}
+        <div className="px-4 sm:px-5 pb-4 space-y-3">
+          <div className="flex items-end justify-between -mt-12 sm:-mt-14 relative z-10">
+            {/* Overlapping Circular Avatar */}
             <div className="relative group">
               <Avatar
                 user={profileUser}
                 size="2xl"
-                className="ring-4 ring-white dark:ring-black shadow-lg"
+                className="ring-4 ring-white dark:ring-[#15202B] shadow-md"
               />
               {isMe && (
                 <button
                   onClick={openEditModal}
                   aria-label="Change profile photo"
                   title="Change profile photo"
-                  className="absolute bottom-0 right-0 p-1.5 rounded-full bg-black text-white dark:bg-white dark:text-black shadow-md hover:scale-105 transition-transform"
+                  className="absolute bottom-0.5 right-0.5 p-1.5 rounded-full bg-[#1DA1F2] text-white shadow-md hover:bg-[#1A91DA] transition-colors"
                 >
                   <Camera size={14} />
                 </button>
               )}
             </div>
 
-            {/* Actions: Edit Profile or Send Message */}
-            <div className="flex items-center space-x-2 pt-2 sm:pt-0">
+            {/* Action Button */}
+            <div className="pt-2">
               {isMe ? (
                 <button
                   onClick={openEditModal}
-                  className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-900 font-bold text-xs text-zinc-800 dark:text-zinc-200 flex items-center space-x-1.5 transition-colors"
+                  className="px-4 py-1.5 rounded-full border border-[#1DA1F2] text-[#1DA1F2] hover:bg-[#E8F5FE] dark:hover:bg-[#192734] font-bold text-xs flex items-center space-x-1.5 transition-colors"
                 >
                   <Edit3 size={13} />
-                  <span>Edit Profile & Photo</span>
+                  <span>Edit profile</span>
                 </button>
               ) : (
                 <button
                   onClick={() => startConversationWith(profileUser.id)}
-                  className="px-4 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs hover:opacity-90 flex items-center space-x-1.5 transition-colors"
+                  className="px-4 py-1.5 rounded-full bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs flex items-center space-x-1.5 transition-colors"
                 >
                   <MessageCircle size={14} />
-                  <span>Message Student</span>
+                  <span>Message</span>
                 </button>
               )}
             </div>
           </div>
 
-          {/* Name, Handle, Department */}
-          <div className="space-y-1">
-            <h1 className="text-xl md:text-2xl font-black tracking-tight text-zinc-950 dark:text-zinc-50">
+          {/* Name & @handle */}
+          <div>
+            <h1 className="text-lg sm:text-xl font-extrabold text-[#14171A] dark:text-white leading-tight">
               {profileUser.name}
             </h1>
-            <p className="text-xs text-zinc-500 font-medium">
+            <p className="text-xs text-[#657786] dark:text-[#8899A6]">
               @{profileUser.username}
             </p>
           </div>
 
-          {/* Department & Year Badges */}
-          <div className="flex items-center space-x-2 flex-wrap gap-y-1 text-xs">
-            <span className="font-semibold px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-800 flex items-center space-x-1">
-              <GraduationCap size={13} />
-              <span>{profileUser.course}</span>
+          {/* Bio */}
+          {profileUser.bio && (
+            <p className="text-xs sm:text-[13px] text-[#14171A] dark:text-[#E1E8ED] leading-relaxed max-w-2xl">
+              {profileUser.bio}
+            </p>
+          )}
+
+          {/* Course, Year, Location */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#657786] dark:text-[#8899A6]">
+            <span className="flex items-center space-x-1 text-[#14171A] dark:text-[#E1E8ED] font-medium">
+              <GraduationCap size={14} className="text-[#1DA1F2]" />
+              <span>{profileUser.course} · {profileUser.year}</span>
             </span>
-            <span className="font-medium px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800">
-              {profileUser.year}
-            </span>
-            <span className="text-zinc-500 flex items-center space-x-1">
-              <MapPin size={12} />
+            <span className="flex items-center space-x-1">
+              <MapPin size={13} />
               <span>AIET Campus, Mijar</span>
             </span>
           </div>
 
-          {/* Bio */}
-          <p className="text-xs md:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed max-w-2xl">
-            {profileUser.bio}
-          </p>
-
-          {/* Technical Skills */}
-          {profileUser.skills && profileUser.skills.length > 0 && (
-            <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                Skills & Stacks:
-              </span>
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {profileUser.skills.map((skill, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+          {/* Skills & Interests */}
+          {((profileUser.skills?.length > 0) || (profileUser.interests?.length > 0)) && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              {(profileUser.skills || []).map((skill, idx) => (
+                <span
+                  key={`s-${idx}`}
+                  className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F5F8FA] dark:bg-[#192734] text-[#14171A] dark:text-[#E1E8ED] border border-[#E1E8ED] dark:border-[#38444D]"
+                >
+                  {skill}
+                </span>
+              ))}
+              {(profileUser.interests || []).map((interest, idx) => (
+                <span
+                  key={`i-${idx}`}
+                  className="text-[11px] font-medium text-[#1DA1F2]"
+                >
+                  #{interest}
+                </span>
+              ))}
             </div>
           )}
 
-          {/* Interests */}
-          {profileUser.interests && profileUser.interests.length > 0 && (
-            <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
-                Interests:
-              </span>
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {profileUser.interests.map((interest, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs font-mono text-zinc-600 dark:text-zinc-400"
-                  >
-                    #{interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Stats Cards */}
-          <div className="grid grid-cols-3 gap-3 pt-2">
-            <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 text-center">
-              <div className="font-black text-base text-zinc-900 dark:text-white">
-                {postedIdeas.length}
-              </div>
-              <div className="text-[10px] uppercase font-bold text-zinc-500">
-                Ideas Posted
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 text-center">
-              <div className="font-black text-base text-zinc-900 dark:text-white">
-                {collaboratedWorkspaces.length}
-              </div>
-              <div className="text-[10px] uppercase font-bold text-zinc-500">
-                Workspaces
-              </div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 text-center">
-              <div className="font-black text-base text-zinc-900 dark:text-white">
-                {profileUser.stats?.karma || 150}
-              </div>
-              <div className="text-[10px] uppercase font-bold text-zinc-500">
-                Karma Points
-              </div>
-            </div>
+          {/* Classic Twitter Inline Stats */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 pt-1 text-xs">
+            <span>
+              <strong className="text-[#14171A] dark:text-white">{postedIdeas.length}</strong>{' '}
+              <span className="text-[#657786] dark:text-[#8899A6]">Ideas</span>
+            </span>
+            <span>
+              <strong className="text-[#14171A] dark:text-white">{collaboratedWorkspaces.length}</strong>{' '}
+              <span className="text-[#657786] dark:text-[#8899A6]">Projects</span>
+            </span>
+            <span>
+              <strong className="text-[#14171A] dark:text-white">{userReplies.length}</strong>{' '}
+              <span className="text-[#657786] dark:text-[#8899A6]">Replies</span>
+            </span>
+            <span>
+              <strong className="text-[#14171A] dark:text-white">{profileUser.stats?.karma || 150}</strong>{' '}
+              <span className="text-[#657786] dark:text-[#8899A6]">Karma</span>
+            </span>
           </div>
         </div>
 
-        {/* Profile Tabs */}
-        <div className="flex border-t border-zinc-200 dark:border-zinc-800 px-4">
-          <button
-            onClick={() => setActiveTab('ideas')}
-            className={`px-4 py-3 text-xs font-bold border-b-2 transition-colors flex items-center space-x-1.5 ${
-              activeTab === 'ideas'
-                ? 'border-black dark:border-white text-black dark:text-white'
-                : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
-            }`}
-          >
-            <Lightbulb size={14} />
-            <span>Posted Ideas ({postedIdeas.length})</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab('projects')}
-            className={`px-4 py-3 text-xs font-bold border-b-2 transition-colors flex items-center space-x-1.5 ${
-              activeTab === 'projects'
-                ? 'border-black dark:border-white text-black dark:text-white'
-                : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
-            }`}
-          >
-            <FolderKanban size={14} />
-            <span>Collaborations ({collaboratedWorkspaces.length})</span>
-          </button>
-
-          {isMe && (
-            <button
-              onClick={() => setActiveTab('saved')}
-              className={`px-4 py-3 text-xs font-bold border-b-2 transition-colors flex items-center space-x-1.5 ${
-                activeTab === 'saved'
-                  ? 'border-black dark:border-white text-black dark:text-white'
-                  : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
-              }`}
-            >
-              <Bookmark size={14} />
-              <span>Saved Ideas ({savedIdeas.length})</span>
-            </button>
-          )}
+        {/* Classic Twitter Profile Tabs */}
+        <div className="flex border-t border-[#E1E8ED] dark:border-[#38444D] overflow-x-auto no-scrollbar">
+          {[
+            { id: 'ideas', label: `Ideas (${postedIdeas.length})`, icon: Lightbulb },
+            { id: 'replies', label: `Replies (${userReplies.length})`, icon: MessageSquare },
+            { id: 'media', label: `Media (${mediaIdeas.length})`, icon: ImageIcon },
+            { id: 'projects', label: `Projects (${collaboratedWorkspaces.length})`, icon: FolderKanban },
+            ...(isMe ? [{ id: 'saved', label: `Saved (${savedIdeas.length})`, icon: Bookmark }] : [])
+          ].map(tab => {
+            const Icon = tab.icon;
+            const isTabActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setProfileTab(tab.id)}
+                className={`flex-1 px-4 py-3 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center space-x-1.5 ${
+                  isTabActive
+                    ? 'border-[#1DA1F2] text-[#1DA1F2]'
+                    : 'border-transparent text-[#657786] dark:text-[#8899A6] hover:bg-[#F5F8FA] dark:hover:bg-[#192734]'
+                }`}
+              >
+                <Icon size={13} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Tab Contents */}
-      <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+      <div>
         {activeTab === 'ideas' && (
-          <div>
-            {postedIdeas.length > 0 ? (
-              postedIdeas.map(idea => <IdeaCard key={idea.id} idea={idea} />)
-            ) : (
-              <div className="p-12 text-center text-zinc-500 text-xs">
-                No ideas published yet by this student.
-              </div>
-            )}
-          </div>
+          postedIdeas.length > 0 ? (
+            postedIdeas.map(idea => <IdeaCard key={idea.id} idea={idea} />)
+          ) : (
+            <div className="p-12 text-center text-[#657786] dark:text-[#8899A6] text-xs">
+              No ideas published yet.
+            </div>
+          )
+        )}
+
+        {activeTab === 'replies' && (
+          userReplies.length > 0 ? (
+            <div className="divide-y divide-[#E1E8ED] dark:divide-[#38444D]">
+              {userReplies.map(reply => (
+                <div
+                  key={reply.id}
+                  onClick={() => navigateToIdea(reply.ideaId)}
+                  className="px-4 py-3 hover:bg-[#F5F8FA] dark:hover:bg-[#192734] cursor-pointer space-y-1"
+                >
+                  <p className="text-[11px] text-[#657786] dark:text-[#8899A6]">
+                    Replying to <span className="text-[#1DA1F2] font-semibold">{reply.ideaTitle}</span>
+                  </p>
+                  <p className="text-xs text-[#14171A] dark:text-[#E1E8ED]">{reply.text}</p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-12 text-center text-[#657786] dark:text-[#8899A6] text-xs">
+              No replies yet.
+            </div>
+          )
+        )}
+
+        {activeTab === 'media' && (
+          mediaIdeas.length > 0 ? (
+            mediaIdeas.map(idea => <IdeaCard key={idea.id} idea={idea} />)
+          ) : (
+            <div className="p-12 text-center text-[#657786] dark:text-[#8899A6] text-xs">
+              No media or schematic images posted yet.
+            </div>
+          )
         )}
 
         {activeTab === 'projects' && (
-          <div className="p-4 md:p-6 space-y-3">
+          <div className="p-4 space-y-3">
             {collaboratedWorkspaces.map(ws => (
               <div
                 key={ws.id}
                 onClick={() => navigateToWorkspace(ws.id)}
-                className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-zinc-400 cursor-pointer space-y-2"
+                className="p-4 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B] hover:border-[#1DA1F2] cursor-pointer space-y-1.5 transition-colors"
               >
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-sm text-zinc-900 dark:text-white">
+                  <h4 className="font-bold text-sm text-[#14171A] dark:text-white">
                     {ws.title}
                   </h4>
-                  <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E8F5FE] dark:bg-[#192734] text-[#1DA1F2]">
                     {ws.stage}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-600 dark:text-zinc-400">
+                <p className="text-xs text-[#657786] dark:text-[#8899A6]">
                   {ws.description}
                 </p>
-                <div className="pt-2 flex items-center justify-between text-xs text-zinc-500">
-                  <span>{ws.members.length} team members</span>
-                  <span className="font-semibold text-zinc-900 dark:text-white">Open Workspace →</span>
+                <div className="pt-1 flex items-center justify-between text-xs text-[#657786] dark:text-[#8899A6]">
+                  <span>{(ws.members || []).length} team members</span>
+                  <span className="font-bold text-[#1DA1F2]">Open Workspace →</span>
                 </div>
               </div>
             ))}
             {collaboratedWorkspaces.length === 0 && (
-              <div className="p-12 text-center text-zinc-500 text-xs">
+              <div className="p-12 text-center text-[#657786] dark:text-[#8899A6] text-xs">
                 Not a member of any project workspace yet.
               </div>
             )}
@@ -376,43 +380,39 @@ export default function ProfileView() {
         )}
 
         {activeTab === 'saved' && (
-          <div>
-            {savedIdeas.length > 0 ? (
-              savedIdeas.map(idea => <IdeaCard key={idea.id} idea={idea} />)
-            ) : (
-              <div className="p-12 text-center text-zinc-500 text-xs">
-                No bookmarked ideas yet. Click the bookmark icon on any idea card to save it here.
-              </div>
-            )}
-          </div>
+          savedIdeas.length > 0 ? (
+            savedIdeas.map(idea => <IdeaCard key={idea.id} idea={idea} />)
+          ) : (
+            <div className="p-12 text-center text-[#657786] dark:text-[#8899A6] text-xs">
+              No bookmarked ideas yet.
+            </div>
+          )
         )}
       </div>
 
       {/* Edit Profile Modal */}
       {showEditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <form onSubmit={handleSaveProfile} className="w-full max-w-lg bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
-              <h3 className="font-extrabold text-base text-zinc-900 dark:text-white">
-                Edit Student Profile & Photo
+          <form onSubmit={handleSaveProfile} className="w-full max-w-lg bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] rounded-2xl p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
+              <h3 className="font-extrabold text-base text-[#14171A] dark:text-white">
+                Edit Profile &amp; Photo
               </h3>
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
-                className="text-zinc-500 hover:text-black dark:hover:text-white"
+                className="p-1 rounded-full text-[#657786] hover:text-[#1DA1F2]"
               >
                 <X size={18} />
               </button>
             </div>
 
-            {/* Profile Photo Management */}
-            <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 block">
+            <div className="p-4 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
+              <span className="text-xs font-bold text-[#14171A] dark:text-white block">
                 Profile Photo
               </span>
 
               <div className="flex items-center space-x-4">
-                {/* Live Preview Avatar */}
                 <Avatar
                   user={{
                     name: profileUser.name,
@@ -420,7 +420,7 @@ export default function ProfileView() {
                     avatarUrl: avatarPreview
                   }}
                   size="xl"
-                  className="ring-2 ring-zinc-300 dark:ring-zinc-700"
+                  className="ring-2 ring-[#1DA1F2]/40"
                 />
 
                 <div className="space-y-1.5 flex-1 min-w-0">
@@ -435,7 +435,7 @@ export default function ProfileView() {
                     />
                     <label
                       htmlFor="profile-photo-upload"
-                      className="px-3.5 py-1.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold cursor-pointer hover:opacity-90 transition-opacity flex items-center space-x-1.5 shrink-0"
+                      className="px-3.5 py-1.5 rounded-full bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold cursor-pointer flex items-center space-x-1.5 shrink-0"
                     >
                       <Upload size={13} />
                       <span>{avatarPreview ? 'Replace Photo' : 'Upload Picture'}</span>
@@ -445,15 +445,15 @@ export default function ProfileView() {
                       <button
                         type="button"
                         onClick={handleRemovePhoto}
-                        className="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-xs font-semibold hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center space-x-1"
+                        className="px-3 py-1.5 rounded-full border border-[#E1E8ED] dark:border-[#38444D] text-[#657786] dark:text-[#8899A6] text-xs font-semibold hover:text-red-500 flex items-center space-x-1"
                       >
                         <Trash2 size={12} />
                         <span>Remove</span>
                       </button>
                     )}
                   </div>
-                  <p className="text-[11px] text-zinc-500">
-                    Supports JPG, PNG, WEBP (under 3MB). Stored locally in your browser.
+                  <p className="text-[11px] text-[#657786] dark:text-[#8899A6]">
+                    Supports JPG, PNG, WEBP (under 3MB).
                   </p>
                 </div>
               </div>
@@ -467,19 +467,19 @@ export default function ProfileView() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
-                Bio / Project Passions
+              <label className="text-xs font-bold text-[#14171A] dark:text-[#E1E8ED]">
+                Bio
               </label>
               <textarea
                 rows={3}
                 value={bioInput}
                 onChange={(e) => setBioInput(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-[#14171A] dark:text-white focus:outline-none focus:border-[#1DA1F2]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+              <label className="text-xs font-bold text-[#14171A] dark:text-[#E1E8ED]">
                 Skills (comma separated)
               </label>
               <input
@@ -487,12 +487,12 @@ export default function ProfileView() {
                 value={skillsInput}
                 onChange={(e) => setSkillsInput(e.target.value)}
                 placeholder="Python, React, SolidWorks, KiCAD..."
-                className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-[#14171A] dark:text-white focus:outline-none focus:border-[#1DA1F2]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-bold text-zinc-700 dark:text-zinc-300">
+              <label className="text-xs font-bold text-[#14171A] dark:text-[#E1E8ED]">
                 Interests (comma separated)
               </label>
               <input
@@ -500,21 +500,21 @@ export default function ProfileView() {
                 value={interestsInput}
                 onChange={(e) => setInterestsInput(e.target.value)}
                 placeholder="AgriTech, Web3, Robotics, Sustainable Civil..."
-                className="w-full px-3 py-2 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-lg text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-[#14171A] dark:text-white focus:outline-none focus:border-[#1DA1F2]"
               />
             </div>
 
-            <div className="pt-2 flex items-center justify-end space-x-2 border-t border-zinc-200 dark:border-zinc-800">
+            <div className="pt-2 flex items-center justify-end space-x-2 border-t border-[#E1E8ED] dark:border-[#38444D]">
               <button
                 type="button"
                 onClick={() => setShowEditModal(false)}
-                className="px-4 py-2 text-xs font-semibold text-zinc-500"
+                className="px-4 py-1.5 text-xs font-semibold text-[#657786] hover:text-[#14171A] dark:hover:text-white"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs"
+                className="px-5 py-1.5 rounded-full bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs"
               >
                 Save Changes
               </button>

@@ -62,11 +62,11 @@ export default function CreateIdeaView() {
 
   return (
     <div className="w-full p-4 md:p-6 pb-24 space-y-6">
-      <div className="pb-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+      <div className="pb-4 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+            className="p-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-100 dark:hover:bg-zinc-900"
           >
             <ArrowLeft size={16} />
           </button>
@@ -81,7 +81,7 @@ export default function CreateIdeaView() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-xs font-semibold flex items-center space-x-2">
+        <div className="p-3.5 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-xs font-semibold flex items-center space-x-2">
           <AlertCircle size={15} />
           <span>{error}</span>
         </div>
@@ -95,7 +95,7 @@ export default function CreateIdeaView() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g., Autonomous Drone Spraying for Arecanut Farms"
-            className="w-full px-4 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full px-4 py-2.5 rounded-xl text-sm bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             required
           />
         </div>
@@ -106,7 +106,7 @@ export default function CreateIdeaView() {
             <select
               value={course}
               onChange={(e) => setCourse(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
             >
               {courses.map(c => (
                 <option key={c.id || c.name} value={c.name}>{c.name}</option>
@@ -118,7 +118,7 @@ export default function CreateIdeaView() {
             <select
               value={stage}
               onChange={(e) => setStage(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
             >
               {STAGES.map(s => (
                 <option key={s} value={s}>{s}</option>
@@ -134,7 +134,7 @@ export default function CreateIdeaView() {
             value={problem}
             onChange={(e) => setProblem(e.target.value)}
             placeholder="What real-world problem does this solve?"
-            className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             required
           />
         </div>
@@ -146,7 +146,7 @@ export default function CreateIdeaView() {
             value={solution}
             onChange={(e) => setSolution(e.target.value)}
             placeholder="How will your solution address the problem?"
-            className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
             required
           />
         </div>
@@ -158,7 +158,7 @@ export default function CreateIdeaView() {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Architecture, hardware/software stack, or research notes..."
-            className="w-full px-4 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full px-4 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
           />
         </div>
 
@@ -170,7 +170,7 @@ export default function CreateIdeaView() {
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="AgriTech, AI, IoT"
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
             />
           </div>
           <div>
@@ -180,12 +180,12 @@ export default function CreateIdeaView() {
               value={skillsInput}
               onChange={(e) => setSkillsInput(e.target.value)}
               placeholder="React, PyTorch, Embedded C"
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
             />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 space-y-3">
+        <div className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-[#F5F8FA] dark:bg-[#192734]/40 space-y-3">
           <label className="flex items-center space-x-2.5 cursor-pointer">
             <input
               type="checkbox"
@@ -201,7 +201,7 @@ export default function CreateIdeaView() {
               value={collaboratorsNeededDesc}
               onChange={(e) => setCollaboratorsNeededDesc(e.target.value)}
               placeholder="Describe what teammates you are looking for (e.g., 1 ECE student for PCB design)..."
-              className="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D]"
             />
           )}
         </div>
@@ -210,7 +210,7 @@ export default function CreateIdeaView() {
           <button
             type="submit"
             disabled={submitting}
-            className="px-6 py-3 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold flex items-center space-x-2 disabled:opacity-50"
+            className="px-6 py-3 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold flex items-center space-x-2 disabled:opacity-50"
           >
             <CheckCircle2 size={16} />
             <span>{submitting ? 'Publishing...' : 'Publish Idea'}</span>

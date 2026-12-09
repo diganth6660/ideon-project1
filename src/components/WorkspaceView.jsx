@@ -106,7 +106,7 @@ export default function WorkspaceView() {
   return (
     <div className="w-full pb-20">
       {/* Top Workspace Selector & Header */}
-      <div className="sticky top-0 z-20 bg-white/90 dark:bg-black/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800">
+      <div className="sticky top-0 z-20 bg-white/95 dark:bg-[#15202B]/95 backdrop-blur border-b border-[#E1E8ED] dark:border-[#38444D]">
         <div className="px-4 py-3 flex items-center justify-between">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
@@ -125,7 +125,7 @@ export default function WorkspaceView() {
             <select
               value={activeWorkspaceId}
               onChange={(e) => setActiveWorkspaceId(e.target.value)}
-              className="text-xs py-1.5 px-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white font-medium focus:outline-none"
+              className="text-xs py-1.5 px-2.5 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white font-medium focus:outline-none"
             >
               {workspaces.map((ws) => (
                 <option key={ws.id} value={ws.id}>
@@ -142,7 +142,7 @@ export default function WorkspaceView() {
             onClick={() => setSubTab('overview')}
             className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center space-x-1.5 ${
               subTab === 'overview'
-                ? 'border-black dark:border-white text-black dark:text-white'
+                ? 'border-[#1DA1F2] text-[#1DA1F2]'
                 : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
           >
@@ -159,7 +159,7 @@ export default function WorkspaceView() {
             onClick={() => setSubTab('tasks')}
             className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center space-x-1.5 ${
               subTab === 'tasks'
-                ? 'border-black dark:border-white text-black dark:text-white'
+                ? 'border-[#1DA1F2] text-[#1DA1F2]'
                 : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
           >
@@ -171,7 +171,7 @@ export default function WorkspaceView() {
             onClick={() => setSubTab('updates')}
             className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center space-x-1.5 ${
               subTab === 'updates'
-                ? 'border-black dark:border-white text-black dark:text-white'
+                ? 'border-[#1DA1F2] text-[#1DA1F2]'
                 : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
           >
@@ -183,7 +183,7 @@ export default function WorkspaceView() {
             onClick={() => setSubTab('discussion')}
             className={`px-4 py-2.5 text-xs font-bold border-b-2 transition-colors whitespace-nowrap flex items-center space-x-1.5 ${
               subTab === 'discussion'
-                ? 'border-black dark:border-white text-black dark:text-white'
+                ? 'border-[#1DA1F2] text-[#1DA1F2]'
                 : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
             }`}
           >
@@ -199,7 +199,7 @@ export default function WorkspaceView() {
         {subTab === 'overview' && (
           <div className="space-y-6">
             {/* Project Summary Banner */}
-            <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+            <div className="p-5 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
                   {currentWorkspace.course}
@@ -223,7 +223,7 @@ export default function WorkspaceView() {
 
             {/* INCOMING JOIN REQUESTS (Crucial for owner accept/decline requirement) */}
             {isLead && (
-              <div className="p-5 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 space-y-3.5 shadow-xs">
+              <div className="p-5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B] space-y-3.5 shadow-xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <ShieldCheck size={16} />
@@ -241,7 +241,7 @@ export default function WorkspaceView() {
                     {incomingRequests.map((req) => (
                       <div
                         key={req.id}
-                        className="p-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/80 space-y-2.5"
+                        className="p-3.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-[#F5F8FA] dark:bg-[#192734]/80 space-y-2.5"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div>
@@ -264,14 +264,14 @@ export default function WorkspaceView() {
                         <div className="pt-2 flex items-center justify-end space-x-2 border-t border-zinc-200/60 dark:border-zinc-800">
                           <button
                             onClick={() => handleJoinRequestDecision(associatedIdea.id, req.id, 'declined')}
-                            className="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center space-x-1"
+                            className="px-3 py-1.5 rounded-lg border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-semibold flex items-center space-x-1"
                           >
                             <UserX size={12} />
                             <span>Decline</span>
                           </button>
                           <button
                             onClick={() => handleJoinRequestDecision(associatedIdea.id, req.id, 'accepted')}
-                            className="px-3.5 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors flex items-center space-x-1"
+                            className="px-3.5 py-1.5 rounded-lg bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors flex items-center space-x-1"
                           >
                             <UserCheck size={12} />
                             <span>Accept Collaborator</span>
@@ -308,7 +308,7 @@ export default function WorkspaceView() {
                   return (
                     <div
                       key={member.studentId}
-                      className="p-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 space-y-2 flex flex-col justify-between"
+                      className="p-3.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B] space-y-2 flex flex-col justify-between"
                     >
                       <div className="flex items-center space-x-3">
                         <Avatar
@@ -349,7 +349,7 @@ export default function WorkspaceView() {
         {subTab === 'tasks' && (
           <div className="space-y-6">
             {/* Add Task Bar */}
-            <form onSubmit={handleCreateTask} className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+            <form onSubmit={handleCreateTask} className="p-4 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white">
                   Add New Task to Workspace
@@ -365,13 +365,13 @@ export default function WorkspaceView() {
                   value={newTaskTitle}
                   onChange={(e) => setNewTaskTitle(e.target.value)}
                   placeholder="Task title (e.g. Conduct thermal simulation, test LoRa link)..."
-                  className="flex-1 px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                  className="flex-1 px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
                 />
 
                 <select
                   value={newTaskPriority}
                   onChange={(e) => setNewTaskPriority(e.target.value)}
-                  className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                  className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
                 >
                   <option value="high">High Priority</option>
                   <option value="medium">Medium Priority</option>
@@ -381,7 +381,7 @@ export default function WorkspaceView() {
                 <select
                   value={newTaskAssignee}
                   onChange={(e) => setNewTaskAssignee(e.target.value)}
-                  className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                  className="px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-900 border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
                 >
                   {currentWorkspace.members.map((m) => {
                     const u = users.find(user => user.id === m.studentId);
@@ -396,7 +396,7 @@ export default function WorkspaceView() {
                 <button
                   type="submit"
                   disabled={!newTaskTitle.trim()}
-                  className="px-4 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 disabled:opacity-40 transition-opacity shrink-0 flex items-center justify-center space-x-1"
+                  className="px-4 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold hover:opacity-90 disabled:opacity-40 transition-opacity shrink-0 flex items-center justify-center space-x-1"
                 >
                   <Plus size={14} />
                   <span>Add Task</span>
@@ -407,8 +407,8 @@ export default function WorkspaceView() {
             {/* Kanban Columns */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Column 1: To Do */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+              <div className="p-4 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734]/40 border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
                   <span className="font-extrabold text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     To Do ({todoTasks.length})
                   </span>
@@ -419,7 +419,7 @@ export default function WorkspaceView() {
                     return (
                       <div
                         key={task.id}
-                        className="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2"
+                        className="p-3 rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] space-y-2"
                       >
                         <p className="text-xs font-semibold text-zinc-900 dark:text-white">
                           {task.title}
@@ -448,8 +448,8 @@ export default function WorkspaceView() {
               </div>
 
               {/* Column 2: In Progress */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+              <div className="p-4 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734]/40 border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
                   <span className="font-extrabold text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     In Progress ({inProgressTasks.length})
                   </span>
@@ -460,7 +460,7 @@ export default function WorkspaceView() {
                     return (
                       <div
                         key={task.id}
-                        className="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 space-y-2"
+                        className="p-3 rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] space-y-2"
                       >
                         <p className="text-xs font-semibold text-zinc-900 dark:text-white">
                           {task.title}
@@ -495,8 +495,8 @@ export default function WorkspaceView() {
               </div>
 
               {/* Column 3: Done */}
-              <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800 space-y-3">
-                <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+              <div className="p-4 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734]/40 border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
                   <span className="font-extrabold text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
                     Done ({doneTasks.length})
                   </span>
@@ -505,7 +505,7 @@ export default function WorkspaceView() {
                   {doneTasks.map((task) => (
                     <div
                       key={task.id}
-                      className="p-3 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 space-y-2 opacity-85"
+                      className="p-3 rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] space-y-2 opacity-85"
                     >
                       <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300 line-through">
                         {task.title}
@@ -548,7 +548,7 @@ export default function WorkspaceView() {
 
               <button
                 onClick={() => setShowUpdateModal(true)}
-                className="px-3.5 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 flex items-center space-x-1"
+                className="px-3.5 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold hover:opacity-90 flex items-center space-x-1"
               >
                 <Plus size={14} />
                 <span>Log Milestone</span>
@@ -557,7 +557,7 @@ export default function WorkspaceView() {
 
             {/* Post update modal / inline card */}
             {showUpdateModal && (
-              <form onSubmit={handlePostUpdate} className="p-4 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 space-y-3">
+              <form onSubmit={handlePostUpdate} className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-[#F5F8FA] dark:bg-[#192734] space-y-3">
                 <span className="text-xs font-bold text-zinc-900 dark:text-white">
                   Post Progress Update
                 </span>
@@ -566,14 +566,14 @@ export default function WorkspaceView() {
                   value={updateTitle}
                   onChange={(e) => setUpdateTitle(e.target.value)}
                   placeholder="Update title (e.g. Completed PCB routing, achieved 94% accuracy)..."
-                  className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
                 />
                 <textarea
                   rows={3}
                   value={updateContent}
                   onChange={(e) => setUpdateContent(e.target.value)}
                   placeholder="Details, technical measurements, observations..."
-                  className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none"
                 />
                 <div className="flex items-center justify-end space-x-2">
                   <button
@@ -585,7 +585,7 @@ export default function WorkspaceView() {
                   </button>
                   <button
                     type="submit"
-                    className="px-4 py-1.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold"
+                    className="px-4 py-1.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold"
                   >
                     Publish Update
                   </button>
@@ -594,7 +594,7 @@ export default function WorkspaceView() {
             )}
 
             {/* Timeline */}
-            <div className="relative border-l-2 border-zinc-200 dark:border-zinc-800 ml-3 space-y-6 pl-5">
+            <div className="relative border-l-2 border-[#E1E8ED] dark:border-[#38444D] ml-3 space-y-6 pl-5">
               {(currentWorkspace.updates || []).map((update) => (
                 <div key={update.id} className="relative space-y-1.5">
                   <div className="absolute -left-[27px] top-1 w-3.5 h-3.5 rounded-full bg-black dark:bg-white ring-4 ring-white dark:ring-black" />
@@ -606,7 +606,7 @@ export default function WorkspaceView() {
                   <h4 className="font-bold text-sm text-zinc-950 dark:text-zinc-50">
                     {update.title}
                   </h4>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed bg-zinc-50 dark:bg-zinc-900/60 p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed bg-[#F5F8FA] dark:bg-[#192734] p-3 rounded-xl border border-zinc-200/60 dark:border-zinc-800">
                     {update.content}
                   </p>
                 </div>
@@ -618,7 +618,7 @@ export default function WorkspaceView() {
         {/* SUBTAB 4: TEAM DISCUSSION */}
         {subTab === 'discussion' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-zinc-200 dark:border-zinc-800">
+            <div className="flex items-center justify-between pb-2 border-b border-[#E1E8ED] dark:border-[#38444D]">
               <span className="text-xs font-bold text-zinc-900 dark:text-white">
                 Workspace Internal Chat
               </span>
@@ -646,7 +646,7 @@ export default function WorkspaceView() {
                       className={`max-w-md p-3 rounded-2xl text-xs space-y-1 ${
                         isMe
                           ? 'bg-black text-white dark:bg-white dark:text-black rounded-tr-xs'
-                          : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 rounded-tl-xs border border-zinc-200 dark:border-zinc-800'
+                          : 'bg-[#F5F8FA] dark:bg-[#192734] text-zinc-900 dark:text-zinc-100 rounded-tl-xs border border-[#E1E8ED] dark:border-[#38444D]'
                       }`}
                     >
                       <div className="flex items-center justify-between space-x-2">
@@ -678,12 +678,12 @@ export default function WorkspaceView() {
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Type a message to project collaborators..."
-                className="flex-1 px-4 py-2.5 rounded-xl text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+                className="flex-1 px-4 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
               />
               <button
                 type="submit"
                 disabled={!chatInput.trim()}
-                className="px-4 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold disabled:opacity-40 hover:opacity-90 transition-opacity flex items-center space-x-1 shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold disabled:opacity-40 hover:opacity-90 transition-opacity flex items-center space-x-1 shrink-0"
               >
                 <Send size={13} />
                 <span>Send</span>

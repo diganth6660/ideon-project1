@@ -23,17 +23,21 @@ import ReportModal from './components/ReportModal';
 import { CheckCircle2 } from 'lucide-react';
 
 export default function App() {
-  const { toastMessage, theme } = useApp();
+  const { toastMessage, theme, viewMode, activeTab } = useApp();
+  const isDeckHome = viewMode === 'deck' && activeTab === 'home';
 
   return (
-    <div className={`${theme === 'dark' ? 'dark ' : ''}min-h-screen bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 flex justify-center selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-150 overflow-x-hidden`}
-      >
-      <div className="w-full max-w-7xl flex flex-col md:flex-row min-h-screen">
-        {/* Left Column: Navigation & Identity */}
+    <div
+      className={`${theme === 'dark' ? 'dark ' : ''}min-h-screen bg-[#E6ECF0] dark:bg-[#10171E] text-[#14171A] dark:text-[#F5F8FA] flex justify-center transition-colors duration-150 overflow-x-hidden`}
+    >
+      <div className={`w-full ${isDeckHome ? 'max-w-[1600px]' : 'max-w-7xl'} flex flex-col md:flex-row min-h-screen`}>
+        {/* Left Column: Classic Twitter Navigation */}
         <Navigation />
 
-        {/* Center Column: URL‑Routed pages */}
-        <main className="flex-1 min-w-0 border-r border-zinc-200 dark:border-zinc-800 min-h-screen pb-16 md:pb-0">
+        {/* Center Column: URL-Routed pages */}
+        <main
+          className={`flex-1 min-w-0 bg-white dark:bg-[#15202B] border-r border-[#E1E8ED] dark:border-[#38444D] min-h-screen pb-16 md:pb-0`}
+        >
           <Routes>
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<FeedView />} />
@@ -80,6 +84,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
+            <Route path="/bookmarks" element={<FeedView bookmarksOnly />} />
             <Route path="/profile" element={<ProfileView />} />
             <Route path="/profile/:username" element={<ProfileView />} />
             <Route
@@ -102,8 +107,8 @@ export default function App() {
           </Routes>
         </main>
 
-        {/* Right Column: Search, Discovery, Trending */}
-        <RightSidebar />
+        {/* Right Column: Search, Discovery, Trending (hidden in TweetDeck multi-column mode on Home) */}
+        {!isDeckHome && <RightSidebar />}
       </div>
 
       {/* Global Modals */}
@@ -115,8 +120,8 @@ export default function App() {
 
       {/* Global Toast */}
       {toastMessage && (
-        <div className="fixed bottom-18 md:bottom-6 right-6 z-50 flex items-center space-x-2.5 px-4 py-3 rounded-2xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold text-xs shadow-2xl border border-zinc-800 dark:border-zinc-200 animate-in fade-in slide-in-from-bottom-3 duration-200">
-          <CheckCircle2 size={16} />
+        <div className="fixed bottom-18 md:bottom-6 right-6 z-50 flex items-center space-x-2.5 px-4 py-2.5 rounded-full bg-[#1DA1F2] text-white font-semibold text-xs shadow-xl animate-in fade-in slide-in-from-bottom-3 duration-200">
+          <CheckCircle2 size={15} />
           <span>{toastMessage}</span>
         </div>
       )}

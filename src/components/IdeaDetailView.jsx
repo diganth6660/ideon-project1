@@ -77,11 +77,11 @@ export default function IdeaDetailView() {
 
   return (
     <div className="w-full pb-24">
-      <div className="sticky top-0 z-20 px-4 py-3 bg-white/90 dark:bg-black/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+      <div className="sticky top-0 z-20 px-4 py-3 bg-white/95 dark:bg-[#15202B]/95 backdrop-blur border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+            className="p-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-100 dark:hover:bg-zinc-900"
           >
             <ArrowLeft size={16} />
           </button>
@@ -92,14 +92,14 @@ export default function IdeaDetailView() {
           <div className="flex items-center space-x-2">
             <button
               onClick={startEdit}
-              className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold flex items-center space-x-1 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+              className="px-3 py-1.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-bold flex items-center space-x-1 hover:bg-zinc-100 dark:hover:bg-zinc-900"
             >
               <Edit3 size={13} />
               <span>Edit</span>
             </button>
             <button
               onClick={handleDelete}
-              className="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold flex items-center space-x-1 hover:bg-zinc-100 dark:hover:bg-zinc-900"
+              className="px-3 py-1.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-bold flex items-center space-x-1 hover:bg-zinc-100 dark:hover:bg-zinc-900"
             >
               <Trash2 size={13} />
               <span>Delete</span>
@@ -111,14 +111,14 @@ export default function IdeaDetailView() {
       {loading ? (
         <div className="p-6 space-y-4 animate-pulse">
           <div className="h-6 w-2/3 bg-zinc-200 dark:bg-zinc-800 rounded-lg" />
-          <div className="h-32 w-full bg-zinc-100 dark:bg-zinc-900 rounded-2xl" />
+          <div className="h-32 w-full bg-[#F5F8FA] dark:bg-[#192734] rounded-2xl" />
         </div>
       ) : error || !idea ? (
         <div className="p-10 text-center space-y-2">
           <p className="text-sm font-bold">{error || 'Idea not found'}</p>
           <button
             onClick={() => navigate('/home')}
-            className="px-4 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold"
+            className="px-4 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold"
           >
             Back to Feed
           </button>
@@ -131,7 +131,7 @@ export default function IdeaDetailView() {
               type="text"
               value={editTitle}
               onChange={(e) => setEditTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
               required
             />
           </div>
@@ -140,7 +140,7 @@ export default function IdeaDetailView() {
             <select
               value={editStage}
               onChange={(e) => setEditStage(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
             >
               <option value="Initial idea">Initial idea</option>
               <option value="Research">Research</option>
@@ -156,7 +156,7 @@ export default function IdeaDetailView() {
               rows={3}
               value={editProblem}
               onChange={(e) => setEditProblem(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
               required
             />
           </div>
@@ -166,16 +166,16 @@ export default function IdeaDetailView() {
               rows={3}
               value={editSolution}
               onChange={(e) => setEditSolution(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D]"
               required
             />
           </div>
           <div className="flex items-center space-x-2">
-            <button type="submit" className="px-4 py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold flex items-center space-x-1">
+            <button type="submit" className="px-4 py-2 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white text-xs font-bold flex items-center space-x-1">
               <Save size={14} />
               <span>Save Changes</span>
             </button>
-            <button type="button" onClick={() => setEditing(false)} className="px-4 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 text-xs font-bold flex items-center space-x-1">
+            <button type="button" onClick={() => setEditing(false)} className="px-4 py-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] text-xs font-bold flex items-center space-x-1">
               <X size={14} />
               <span>Cancel</span>
             </button>

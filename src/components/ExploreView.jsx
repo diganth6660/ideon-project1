@@ -49,7 +49,7 @@ export default function ExploreView() {
   return (
     <div className="w-full pb-20">
       {/* Header */}
-      <div className="sticky top-0 z-20 bg-white/90 dark:bg-black/90 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 px-4 py-4 space-y-3">
+      <div className="sticky top-0 z-20 bg-white/95 dark:bg-[#15202B]/95 backdrop-blur border-b border-[#E1E8ED] dark:border-[#38444D] px-4 py-4 space-y-3">
         <div>
           <h1 className="text-lg md:text-xl font-black tracking-tight text-zinc-950 dark:text-zinc-50 flex items-center space-x-2">
             <Compass size={20} />
@@ -68,7 +68,7 @@ export default function ExploreView() {
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             placeholder="Search projects by keyword, hardware, AI model, or algorithm..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-black dark:focus:ring-white"
           />
         </div>
       </div>
@@ -92,7 +92,7 @@ export default function ExploreView() {
                   setSelectedTagFilter(item.tag);
                   setActiveTab('home');
                 }}
-                className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 hover:border-zinc-400 dark:hover:border-zinc-600 cursor-pointer transition-all space-y-1"
+                className="p-3 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B] hover:border-zinc-400 dark:hover:border-zinc-600 cursor-pointer transition-all space-y-1"
               >
                 <div className="font-bold text-xs text-zinc-900 dark:text-white truncate">
                   {item.tag}
@@ -107,7 +107,7 @@ export default function ExploreView() {
         </div>
 
         {/* Featured Cross-Department Capstones */}
-        <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+        <div className="p-5 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734] border border-[#E1E8ED] dark:border-[#38444D] space-y-3">
           <div className="flex items-center space-x-2 text-xs font-extrabold text-zinc-950 dark:text-zinc-50">
             <Sparkles size={16} />
             <span>AIET Interdisciplinary Spotlight</span>
@@ -116,15 +116,15 @@ export default function ExploreView() {
             The best solutions in coastal Karnataka emerge when engineering branches unite:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div className="p-2.5 rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D]">
               <div className="font-bold text-zinc-900 dark:text-white">Agri + AI/ML + Mech</div>
               <p className="text-[11px] text-zinc-500">Autonomous tree-crop disease drones</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div className="p-2.5 rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D]">
               <div className="font-bold text-zinc-900 dark:text-white">Civil + IoT + Data</div>
               <p className="text-[11px] text-zinc-500">Western Ghats flood warning telemetry</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+            <div className="p-2.5 rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D]">
               <div className="font-bold text-zinc-900 dark:text-white">Blockchain + ISE</div>
               <p className="text-[11px] text-zinc-500">Zero-Knowledge academic certificates</p>
             </div>
@@ -140,7 +140,7 @@ export default function ExploreView() {
             </h3>
           </div>
 
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-b border-zinc-200 dark:border-zinc-800">
+          <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-t border-b border-[#E1E8ED] dark:border-[#38444D]">
             {filteredIdeas.length > 0 ? (
               filteredIdeas.map((idea) => (
                 <IdeaCard key={idea.id} idea={idea} />

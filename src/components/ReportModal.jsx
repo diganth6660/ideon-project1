@@ -61,10 +61,10 @@ export default function ReportModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="w-full max-w-md bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 space-y-4 shadow-2xl">
-        <div className="flex items-center justify-between pb-3 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="w-full max-w-md bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] rounded-3xl p-6 space-y-4 shadow-2xl">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E1E8ED] dark:border-[#38444D]">
           <div className="flex items-center space-x-2.5">
-            <div className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100">
+            <div className="p-2 rounded-xl bg-[#F5F8FA] dark:bg-[#192734] text-zinc-900 dark:text-zinc-100">
               <ShieldAlert size={18} />
             </div>
             <div>
@@ -93,7 +93,7 @@ export default function ReportModal() {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-600"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-[#F5F8FA] dark:bg-[#192734] text-xs font-medium text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-600"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -110,7 +110,7 @@ export default function ReportModal() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Describe what occurred so the AIET moderation team can investigate..."
-              className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-600 resize-none"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-[#F5F8FA] dark:bg-[#192734] text-xs text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-600 resize-none"
             />
           </div>
 
@@ -120,7 +120,7 @@ export default function ReportModal() {
                 type="checkbox"
                 checked={alsoBlock}
                 onChange={(e) => setAlsoBlock(e.target.checked)}
-                className="w-4 h-4 rounded border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:ring-zinc-500"
+                className="w-4 h-4 rounded border-[#E1E8ED] dark:border-[#38444D] text-zinc-900 dark:text-zinc-100 focus:ring-zinc-500"
               />
               <span className="text-xs text-zinc-600 dark:text-zinc-400">
                 Also block this user from contacting me
@@ -132,14 +132,14 @@ export default function ReportModal() {
             <button
               type="button"
               onClick={() => setShowReportModal(false)}
-              className="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 font-semibold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+              className="flex-1 py-2.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] font-semibold text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all disabled:opacity-50"
+              className="flex-1 py-2.5 rounded-xl bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-bold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all disabled:opacity-50"
             >
               {loading ? 'Submitting...' : 'Submit Report'}
             </button>

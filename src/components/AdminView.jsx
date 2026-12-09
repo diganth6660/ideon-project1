@@ -84,7 +84,7 @@ export default function AdminView() {
   if (currentUser?.role !== 'admin') {
     return (
       <div className="p-8 text-center space-y-4">
-        <div className="w-12 h-12 rounded-2xl bg-zinc-100 dark:bg-zinc-900 mx-auto flex items-center justify-center text-zinc-900 dark:text-zinc-100">
+        <div className="w-12 h-12 rounded-2xl bg-[#F5F8FA] dark:bg-[#192734] mx-auto flex items-center justify-center text-zinc-900 dark:text-zinc-100">
           <ShieldAlert size={24} />
         </div>
         <h3 className="font-extrabold text-base">Access Restricted</h3>
@@ -98,7 +98,7 @@ export default function AdminView() {
   return (
     <div className="p-4 md:p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="flex items-center justify-between pb-4 border-b border-[#E1E8ED] dark:border-[#38444D]">
         <div>
           <div className="flex items-center space-x-2">
             <h2 className="font-black text-xl tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -115,7 +115,7 @@ export default function AdminView() {
 
         <button
           onClick={fetchAdminData}
-          className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors"
+          className="p-2 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-300 transition-colors"
           title="Refresh metrics"
         >
           <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
@@ -125,7 +125,7 @@ export default function AdminView() {
       {/* Metrics Grid */}
       {metrics && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
+          <div className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Total Students</span>
               <Users size={15} />
@@ -138,7 +138,7 @@ export default function AdminView() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
+          <div className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Published Ideas</span>
               <Lightbulb size={15} />
@@ -151,7 +151,7 @@ export default function AdminView() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
+          <div className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Active Workspaces</span>
               <FolderKanban size={15} />
@@ -164,7 +164,7 @@ export default function AdminView() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
+          <div className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-zinc-50/50 dark:bg-zinc-900/40 space-y-1">
             <div className="flex items-center justify-between text-zinc-500 text-xs">
               <span>Pending Reports</span>
               <AlertTriangle size={15} />
@@ -180,7 +180,7 @@ export default function AdminView() {
       )}
 
       {/* Sub-Navigation */}
-      <div className="flex border-b border-zinc-200 dark:border-zinc-800 space-x-6 text-xs font-bold">
+      <div className="flex border-b border-[#E1E8ED] dark:border-[#38444D] space-x-6 text-xs font-bold">
         <button
           onClick={() => setSubTab('reports')}
           className={`pb-3 transition-colors relative ${
@@ -219,14 +219,14 @@ export default function AdminView() {
       {subTab === 'reports' && (
         <div className="space-y-3">
           {reports.length === 0 ? (
-            <div className="p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
+            <div className="p-8 text-center text-xs text-zinc-400 border border-dashed border-[#E1E8ED] dark:border-[#38444D] rounded-2xl">
               No reports filed. Campus environment is safe.
             </div>
           ) : (
             reports.map((rep) => (
               <div
                 key={rep.id}
-                className="p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 space-y-3 shadow-xs"
+                className="p-4 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B] space-y-3 shadow-xs"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-2">
@@ -249,7 +249,7 @@ export default function AdminView() {
                   </span>
                 </div>
 
-                <p className="text-xs text-zinc-600 dark:text-zinc-300 bg-zinc-50 dark:bg-zinc-900 p-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80">
+                <p className="text-xs text-zinc-600 dark:text-zinc-300 bg-[#F5F8FA] dark:bg-[#192734] p-3 rounded-xl border border-zinc-100 dark:border-zinc-800/80">
                   "{rep.description}"
                 </p>
 
@@ -262,13 +262,13 @@ export default function AdminView() {
                   <div className="flex items-center space-x-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/60">
                     <button
                       onClick={() => handleResolveReport(rep.id, 'content_removed')}
-                      className="px-3 py-1.5 rounded-lg bg-black dark:bg-white text-white dark:text-black font-semibold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-[#1DA1F2] hover:bg-[#1A91DA] text-white font-semibold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
                     >
                       Remove Offending Content
                     </button>
                     <button
                       onClick={() => handleResolveReport(rep.id, 'user_suspended')}
-                      className="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                      className="px-3 py-1.5 rounded-lg border border-[#E1E8ED] dark:border-[#38444D] text-zinc-800 dark:text-zinc-200 font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                     >
                       Suspend User
                     </button>
@@ -292,7 +292,7 @@ export default function AdminView() {
           {usersList.map((u) => (
             <div
               key={u.id}
-              className="flex items-center justify-between p-3.5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"
+              className="flex items-center justify-between p-3.5 rounded-2xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B]"
             >
               <div className="flex items-center space-x-3 min-w-0">
                 <Avatar user={u} size="md" />
@@ -320,7 +320,7 @@ export default function AdminView() {
                 {u.isSuspended ? (
                   <button
                     onClick={() => handleRestoreUser(u.id, u.name)}
-                    className="flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    className="flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-[#E1E8ED] dark:border-[#38444D] text-zinc-800 dark:text-zinc-200 font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     <RotateCcw size={13} />
                     <span>Restore</span>
@@ -328,7 +328,7 @@ export default function AdminView() {
                 ) : u.role !== 'admin' ? (
                   <button
                     onClick={() => handleSuspendUser(u.id, u.name)}
-                    className="flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                    className="flex items-center space-x-1 px-3 py-1.5 rounded-lg border border-[#E1E8ED] dark:border-[#38444D] text-zinc-600 dark:text-zinc-400 font-semibold text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-950 dark:hover:text-white transition-colors"
                   >
                     <Ban size={13} />
                     <span>Suspend</span>
@@ -344,14 +344,14 @@ export default function AdminView() {
       {subTab === 'audit' && (
         <div className="space-y-2">
           {actions.length === 0 ? (
-            <div className="p-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 dark:border-zinc-800 rounded-2xl">
+            <div className="p-8 text-center text-xs text-zinc-400 border border-dashed border-[#E1E8ED] dark:border-[#38444D] rounded-2xl">
               No administrative actions recorded yet.
             </div>
           ) : (
             actions.map((act) => (
               <div
                 key={act.id}
-                className="p-3.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex items-center justify-between text-xs"
+                className="p-3.5 rounded-xl border border-[#E1E8ED] dark:border-[#38444D] bg-white dark:bg-[#15202B] flex items-center justify-between text-xs"
               >
                 <div>
                   <div className="flex items-center space-x-2">

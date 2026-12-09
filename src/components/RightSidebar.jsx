@@ -5,16 +5,10 @@ import {
   Search,
   TrendingUp,
   Users,
-  Compass,
-  RotateCcw,
-  Sparkles,
-  MapPin,
   MessageCircle,
-  ExternalLink,
-  CheckCircle2,
-  Filter,
-  Sun,
-  Moon
+  Heart,
+  GraduationCap,
+  Flame
 } from 'lucide-react';
 
 export default function RightSidebar() {
@@ -27,14 +21,12 @@ export default function RightSidebar() {
     setSelectedCourseFilter,
     setActiveTab,
     users,
+    ideas,
+    courses,
     currentUser,
     startConversationWith,
     navigateToProfile,
-    switchUser,
-    resetDemoData,
-    courses,
-    theme,
-    toggleTheme
+    navigateToIdea
   } = useApp();
 
   const handleTagClick = (tag) => {
@@ -42,164 +34,201 @@ export default function RightSidebar() {
       setSelectedTagFilter(null);
     } else {
       setSelectedTagFilter(tag);
-      setActiveTab('feed');
+      setActiveTab('home');
     }
   };
 
-  // Suggest students other than the current user
-  const suggestedCollaborators = users
+  const suggestedCollaborators = (users || [])
     .filter(u => u.id !== currentUser?.id)
     .slice(0, 4);
 
+  const popularIdeas = [...(ideas || [])]
+    .sort((a, b) => (b.likesCount || 0) - (a.likesCount || 0))
+    .slice(0, 3);
+
+  const recommendedCourses = (courses || []).slice(0, 4);
+
   return (
-    <aside className="hidden xl:flex flex-col w-80 lg:w-84 shrink-0 border-l border-zinc-200 dark:border-zinc-800 h-screen sticky top-0 px-4 py-5 overflow-y-auto space-y-5 bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 z-20">
-      {/* Search Input */}
+    <aside className="hidden xl:flex flex-col w-80 shrink-0 h-screen sticky top-0 px-4 py-3 overflow-y-auto space-y-4 bg-[#E6ECF0] dark:bg-[#10171E] text-[#14171A] dark:text-[#F5F8FA] z-20">
+      {/* Search IDEON */}
       <div className="relative">
         <Search
-          size={16}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500"
+          size={15}
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#657786] dark:text-[#8899A6]"
         />
         <input
+          id="ideon-global-search"
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search ideas, skills, branches..."
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-800 placeholder-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-white transition-all"
+          placeholder="Search IDEON"
+          className="w-full pl-9 pr-12 py-2 rounded-full text-xs bg-white dark:bg-[#192734] text-[#14171A] dark:text-[#F5F8FA] border border-[#E1E8ED] dark:border-[#38444D] placeholder-[#657786] dark:placeholder-[#8899A6] focus:outline-none focus:border-[#1DA1F2] transition-colors"
         />
         {searchQuery && (
           <button
             onClick={() => setSearchQuery('')}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#1DA1F2] hover:underline"
           >
             Clear
           </button>
         )}
       </div>
 
-      {/* AIET Mijar Innovation Hub Card */}
-      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-1.5 text-xs font-bold tracking-tight text-zinc-900 dark:text-white">
-            <MapPin size={14} className="text-zinc-700 dark:text-zinc-300" />
-            <span>AIET Mijar Innovation Hub</span>
-          </div>
-          <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-            Moodbidri
-          </span>
-        </div>
-        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          Alva’s Institute of Engineering & Technology brings together 11 undergraduate and graduate branches under one roof to build real-world, interdisciplinary solutions.
-        </p>
-        <div className="pt-1 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400 border-t border-zinc-200/70 dark:border-zinc-800/80">
-          <span>11 Departments Active</span>
-          <span className="font-semibold text-zinc-800 dark:text-zinc-200">VTU Affiliated</span>
-        </div>
-      </div>
-
-      {/* Trending Topics & Tech */}
-      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 text-xs font-bold text-zinc-900 dark:text-white">
-            <TrendingUp size={15} />
-            <span>Trending in Mijar</span>
+      {/* Trending Topics & Hashtags */}
+      <div className="rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] overflow-hidden">
+        <div className="px-3.5 py-2.5 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between">
+          <div className="flex items-center space-x-2 text-xs font-extrabold text-[#14171A] dark:text-white">
+            <TrendingUp size={15} className="text-[#1DA1F2]" />
+            <span>Trends for you</span>
           </div>
           {selectedTagFilter && (
             <button
               onClick={() => setSelectedTagFilter(null)}
-              className="text-[10px] text-zinc-500 hover:underline"
+              className="text-[11px] font-semibold text-[#1DA1F2] hover:underline"
             >
-              Reset Tag
+              Reset
             </button>
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="divide-y divide-[#E1E8ED] dark:divide-[#38444D]">
           {trendingTags.length === 0 ? (
-            <p className="text-xs text-zinc-500">No trending tags yet. Publish an idea to start a trend.</p>
+            <p className="p-3.5 text-xs text-[#657786] dark:text-[#8899A6]">
+              No trending hashtags yet.
+            </p>
           ) : (
-            trendingTags.map((item) => {
+            trendingTags.slice(0, 6).map((item) => {
               const isSelected = selectedTagFilter === item.tag;
               return (
-                <div
+                <button
                   key={item.tag}
                   onClick={() => handleTagClick(item.tag)}
-                  className={`p-2 rounded-xl cursor-pointer transition-all flex items-center justify-between ${
+                  className={`w-full px-3.5 py-2.5 text-left transition-colors flex items-center justify-between ${
                     isSelected
-                      ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-black font-semibold'
-                      : 'hover:bg-zinc-100 dark:hover:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200'
+                      ? 'bg-[#E8F5FE] dark:bg-[#192734]'
+                      : 'hover:bg-[#F5F8FA] dark:hover:bg-[#192734]'
                   }`}
                 >
-                  <div className="text-xs font-medium tracking-tight">{item.tag}</div>
-                  <span className={`text-[11px] font-mono font-medium ${isSelected ? 'text-zinc-200 dark:text-zinc-800' : 'text-zinc-400'}`}>
-                    {item.count} {item.count === 1 ? 'post' : 'posts'}
-                  </span>
-                </div>
+                  <div>
+                    <div className="text-xs font-bold text-[#1DA1F2]">{item.tag}</div>
+                    <div className="text-[11px] text-[#657786] dark:text-[#8899A6]">
+                      {item.count} {item.count === 1 ? 'idea' : 'ideas'}
+                    </div>
+                  </div>
+                </button>
               );
             })
           )}
         </div>
       </div>
 
-      {/* Suggested Collaborators from other branches */}
-      <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2 text-xs font-bold text-zinc-900 dark:text-white">
-            <Users size={15} />
-            <span>Cross-Branch Collaborators</span>
-          </div>
+      {/* Suggested Students / Who to collaborate with */}
+      <div className="rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] overflow-hidden">
+        <div className="px-3.5 py-2.5 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center space-x-2 text-xs font-extrabold text-[#14171A] dark:text-white">
+          <Users size={15} className="text-[#1DA1F2]" />
+          <span>Suggested Collaborators</span>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="divide-y divide-[#E1E8ED] dark:divide-[#38444D]">
           {suggestedCollaborators.map((student) => (
             <div
               key={student.id}
-              className="p-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 space-y-1.5"
+              className="px-3.5 py-2.5 hover:bg-[#F5F8FA] dark:hover:bg-[#192734] transition-colors flex items-center justify-between gap-2"
             >
-              <div className="flex items-center justify-between">
-                <div
-                  onClick={() => navigateToProfile(student.id)}
-                  className="flex items-center space-x-2 cursor-pointer min-w-0"
-                >
-                  <Avatar user={student} size="sm" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-zinc-900 dark:text-white truncate hover:underline">
-                      {student.name}
-                    </p>
-                    <p className="text-[10px] text-zinc-500 truncate">
-                      @{student.username}
-                    </p>
-                  </div>
+              <div
+                onClick={() => navigateToProfile(student.id)}
+                className="flex items-center space-x-2.5 cursor-pointer min-w-0"
+              >
+                <Avatar user={student} size="sm" />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[#14171A] dark:text-white truncate hover:underline">
+                    {student.name}
+                  </p>
+                  <p className="text-[11px] text-[#657786] dark:text-[#8899A6] truncate">
+                    @{student.username} · {student.course?.split(' ')[0]}
+                  </p>
                 </div>
-
-                <button
-                  onClick={() => startConversationWith(student.id)}
-                  className="px-2 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] font-bold hover:opacity-90 transition-opacity flex items-center space-x-1 shrink-0"
-                  title={`Send private message to ${student.name}`}
-                >
-                  <MessageCircle size={11} />
-                  <span>Message</span>
-                </button>
               </div>
 
-              <div className="text-[10px] text-zinc-500 dark:text-zinc-400 line-clamp-1">
-                {student.course} • {student.year}
-              </div>
-
-              <div className="flex flex-wrap gap-1">
-                {student.skills.slice(0, 3).map((skill, idx) => (
-                  <span
-                    key={idx}
-                    className="text-[9px] px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200/60 dark:border-zinc-700/60"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              <button
+                onClick={() => startConversationWith(student.id)}
+                className="px-2.5 py-1 rounded-full border border-[#1DA1F2] text-[#1DA1F2] hover:bg-[#1DA1F2] hover:text-white text-[11px] font-bold transition-colors flex items-center space-x-1 shrink-0"
+                title={`Message ${student.name}`}
+              >
+                <MessageCircle size={11} />
+                <span>Connect</span>
+              </button>
             </div>
           ))}
         </div>
       </div>
 
+      {/* Popular Ideas */}
+      <div className="rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] overflow-hidden">
+        <div className="px-3.5 py-2.5 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center space-x-2 text-xs font-extrabold text-[#14171A] dark:text-white">
+          <Flame size={15} className="text-[#1DA1F2]" />
+          <span>Popular Ideas</span>
+        </div>
+
+        <div className="divide-y divide-[#E1E8ED] dark:divide-[#38444D]">
+          {popularIdeas.length === 0 ? (
+            <p className="p-3.5 text-xs text-[#657786] dark:text-[#8899A6]">No ideas yet.</p>
+          ) : (
+            popularIdeas.map((idea) => (
+              <button
+                key={idea.id}
+                onClick={() => navigateToIdea(idea.id)}
+                className="w-full px-3.5 py-2.5 text-left hover:bg-[#F5F8FA] dark:hover:bg-[#192734] transition-colors space-y-1"
+              >
+                <p className="text-xs font-bold text-[#14171A] dark:text-white line-clamp-1">
+                  {idea.title}
+                </p>
+                <div className="flex items-center justify-between text-[11px] text-[#657786] dark:text-[#8899A6]">
+                  <span className="truncate">{idea.course}</span>
+                  <span className="flex items-center space-x-1 text-[#1DA1F2] font-semibold shrink-0 ml-2">
+                    <Heart size={11} />
+                    <span>{idea.likesCount || 0}</span>
+                  </span>
+                </div>
+              </button>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Recommended Courses */}
+      <div className="rounded-xl bg-white dark:bg-[#15202B] border border-[#E1E8ED] dark:border-[#38444D] overflow-hidden">
+        <div className="px-3.5 py-2.5 border-b border-[#E1E8ED] dark:border-[#38444D] flex items-center justify-between">
+          <div className="flex items-center space-x-2 text-xs font-extrabold text-[#14171A] dark:text-white">
+            <GraduationCap size={15} className="text-[#1DA1F2]" />
+            <span>AIET Departments</span>
+          </div>
+          <button
+            onClick={() => setActiveTab('courses')}
+            className="text-[11px] font-semibold text-[#1DA1F2] hover:underline"
+          >
+            View all
+          </button>
+        </div>
+
+        <div className="divide-y divide-[#E1E8ED] dark:divide-[#38444D]">
+          {recommendedCourses.map((course) => (
+            <button
+              key={course.id || course.name}
+              onClick={() => {
+                setSelectedCourseFilter(course.name);
+                setActiveTab('home');
+              }}
+              className="w-full px-3.5 py-2 text-left hover:bg-[#F5F8FA] dark:hover:bg-[#192734] transition-colors flex items-center justify-between text-xs"
+            >
+              <span className="font-medium text-[#14171A] dark:text-[#F5F8FA] truncate">
+                {course.name}
+              </span>
+              <span className="text-[10px] font-bold text-[#1DA1F2] shrink-0 ml-2">Filter</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </aside>
   );
 }
