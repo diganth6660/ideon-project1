@@ -11,7 +11,7 @@ if (!INSFORGE_URL || !INSFORGE_API_KEY) {
 }
 
 export const adminClient = createAdminClient({
-  baseUrl: INSFORGE_URL || 'https://e4z4irv9.us-east.insforge.app',
+  baseUrl: INSFORGE_URL || 'https://97bzapma.us-east.insforge.app/',
   apiKey: INSFORGE_API_KEY || ''
 });
 
